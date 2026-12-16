@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>烏克麗麗小教室</title>
-<meta name="claude:search" content="給兒童和初學者的烏克麗麗學習 App。可以點擊互動指板聽真實撥弦聲、跟著標準音調音、學 12 個常用和弦、用節拍器練刷法、跟唱兒歌與詩歌（附簡譜、和弦指法圖與旋律播放），用 TAB 譜學簡單指彈，並玩和弦與聽音小遊戲收集星星和貼紙。明亮的黃色背景配上木頭色琴頸，按鈕大、手指用顏色標示。">
+<meta name="claude:search" content="給兒童和初學者的烏克麗麗學習 App。可以點擊互動指板聽真實撥弦聲、跟著標準音調音、學 12 個常用和弦、用節拍器練刷法、跟唱兒歌與詩歌（附簡譜、和弦指法圖與旋律播放），用 TAB 譜學簡單指彈，兒童詩歌每首一頁、有烏克麗麗彈奏動畫，並玩和弦與聽音小遊戲收集星星和貼紙。明亮的黃色背景配上木頭色琴頸，按鈕大、手指用顏色標示。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -76,7 +76,7 @@ nav a[aria-current=page]{background:#2b1a0e;color:#ffcf33}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{background:#ffcf33;color:#2b1a0e}}
 </style>
 <nav aria-label="課程"><div class="scroll">
- <a href="#learn">認識琴</a><a href="#tune">調音</a><a href="#chords">和弦</a><a href="#strum">刷法</a><a href="#songs">唱歌彈琴</a><a href="#finger">指彈</a><a href="#hymn-329">詩歌示範</a><a href="#games">小遊戲</a><a href="#stickers">貼紙簿</a>
+ <a href="#learn">認識琴</a><a href="#tune">調音</a><a href="#chords">和弦</a><a href="#strum">刷法</a><a href="#songs">唱歌彈琴</a><a href="#finger">指彈</a><a href="#kids">兒童詩歌</a><a href="#hymn-329">詩歌示範</a><a href="#games">小遊戲</a><a href="#stickers">貼紙簿</a>
 </div></nav>
 
 <main>
@@ -94,6 +94,8 @@ ol.steps{padding-left:1.3em;margin:0 0 22px}ol.steps li{margin-bottom:8px}
 .sbtn{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:18px;color:#fff;min-height:96px}
 .sbtn b{font:800 34px/1 "Baloo 2",sans-serif}.sbtn small{font-size:13px;opacity:.95}
 .note{background:var(--card);border-radius:16px;padding:12px 16px;margin-top:14px}
+.rhand{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.rhand span{display:flex;align-items:center;gap:10px;font-weight:700}.rhand b{width:36px;height:36px;border-radius:10px;background:#2b1a0e;color:#ffcf33;display:grid;place-items:center;flex:none}.rhand i{font-style:normal}.rhand em{font-style:normal;color:var(--pink)}
+.rhtip{margin:0 0 22px;color:var(--soft);font-size:15px}
 </style>
 <section id="v-learn" class="view band"><div class="wrap">
  <h2>先認識你的烏克麗麗</h2>
@@ -138,6 +140,13 @@ ol.steps{padding-left:1.3em;margin:0 0 22px}ol.steps li{margin-bottom:8px}
    </ol>
    <h3>左手手指的號碼</h3>
    <div class="fingers" id="fingerList"></div>
+   <h3>右手手指的工作</h3>
+   <div class="rhand">
+    <span><b>拇</b><i>大拇指：撥 G、C 弦，<em>往下</em>推</i></span>
+    <span><b>食</b><i>食指：撥 E 弦，<em>往上</em>勾</i></span>
+    <span><b>中</b><i>中指：撥 A 弦，<em>往上</em>勾</i></span>
+   </div>
+   <p class="rhtip">手放在琴頸和琴身交接的地方，手腕放鬆。大拇指在上面、食指和中指在下面，像輕輕抓一顆球。每根手指只顧自己的弦，手不用跑來跑去；刷和弦時就只用食指上下刷。</p>
    <h3>四條弦叫什麼</h3>
    <div class="strs" id="learnStrings"></div>
    <div class="note">口訣：<b>G C E A</b>，可以唸成 <b>Good Cats Eat Apples</b>（好貓咪吃蘋果）。<br>小秘密：最上面的 G 弦聲音反而比 C 弦高，這是烏克麗麗特別可愛的地方。</div>
@@ -289,7 +298,7 @@ body.kid .sg span{font-size:26px}
  <div class="filters" id="fLv" hidden></div>
  <div class="note" id="fDesc"></div>
  <div class="guide">
-  <div><h3>右手：誰撥哪條弦</h3><div class="rh"><span><b>拇</b>大拇指撥 G、C 弦</span><span><b>食</b>食指撥 E 弦</span><span><b>中</b>中指撥 A 弦</span></div><p>手腕放鬆，手指往手心方向勾，像輕輕抓東西。</p></div>
+  <div><h3>右手：誰撥哪條弦</h3><div class="rh"><span><b>拇</b>大拇指撥 G、C 弦</span><span><b>食</b>食指撥 E 弦</span><span><b>中</b>中指撥 A 弦</span></div><p>大拇指往下推，食指、中指往手心方向勾。如果 G、C 兩條弦要同時撥，大拇指撥 G、食指幫忙撥 C。</p></div>
   <div><h3>左手：一指一格</h3><div class="fingers" style="margin:0"><span><b style="background:#ff4d6d">1</b>第 1 格</span><span><b style="background:#2f80ed">2</b>第 2 格</span><span><b style="background:#ff9f1c">3</b>第 3 格</span></div><p>第幾格就用第幾號手指：食指 1、中指 2、無名指 3，手不用跑來跑去。</p></div>
   <div><h3>怎麼看 TAB 譜</h3><p>四條彩色線就是四條弦，最上面是 A 弦，最下面是 G 弦。數字是按第幾格，0 是空弦。上下對齊的數字要一起撥；數字下面的字是用哪根手指撥。</p></div>
   <div><h3 id="fMapT">左手會用到的位置</h3><div id="fMap"></div></div>
@@ -314,6 +323,8 @@ body.kid .sg span{font-size:26px}
 #hvModes button[aria-pressed=true],#v-hymn .row button.pri{background:#ffcf33;color:#2b1a0e}
 .hvInfo{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 #hvChord{font:800 clamp(44px,7vw,66px)/1 "Baloo 2",sans-serif;color:#ffcf33;min-width:2.4em}
+.hvKey{background:#3a2617;border-radius:14px;padding:8px 14px;margin:0 0 10px;font-size:15px;color:#fff1e0}.hvKey[hidden]{display:none}
+.hvVerse{display:flex;gap:8px;margin-bottom:10px}.hvVerse:empty{display:none}.hvVerse button{background:#3a2617;color:#fff1e0}.hvVerse button[aria-pressed=true]{background:#ff8fa3;color:#2b1a0e}
 #hvBeat{color:#fff1e0;font-weight:700;font-size:18px;background:#3a2617;border-radius:14px;padding:8px 14px;flex:1 1 220px}
 #hvNext{color:#e9d3bb;font-weight:700}
 .rot{display:none;margin:0 0 6px;color:#e9d3bb;font-size:14px}@media(max-width:640px) and (orientation:portrait){.rot{display:block}}
@@ -343,11 +354,31 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 .fd{transform-box:fill-box;transform-origin:center;animation:fd 1.1s ease-out forwards}
 @keyframes fd{from{transform:translateY(0);opacity:1}to{transform:translateY(-48px);opacity:0}}
 </style>
+<style>
+#v-kids{background:#ffcf33}
+#v-kids h2{font-size:clamp(30px,5vw,44px)}
+#kidGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.kc{display:flex;gap:14px;align-items:flex-start;background:#fff;color:#2b1a0e;border-radius:22px;padding:16px;text-decoration:none;min-height:120px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.kc .no{flex:none;width:62px;height:62px;border-radius:18px;background:#2b1a0e;color:#ffcf33;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
+.kc b{display:block;font-size:20px;line-height:1.25}
+.kc small{display:block;color:#6b5544;font-size:14px;margin-top:4px}
+.kc .ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.kc .ch span{background:#fff5d6;border-radius:99px;padding:0 10px;font:700 14px "Baloo 2",sans-serif}
+.kc.done{outline:3px solid #1f9d55}
+#v-kids .note{background:#fff;color:#2b1a0e}
+</style>
+<section id="v-kids" class="view band" hidden><div class="wrap">
+ <h2>兒童詩歌</h2>
+ <p class="lead" style="color:#5a3a1a">每首都有自己的一頁：看烏克麗麗彈一次、一小節一小節跟著學。和弦都換成小朋友好按的 C、F、G7、Am，譜上會寫要在哪一格夾 Capo 才能跟原調一起唱。</p>
+ <div id="kidGrid"></div>
+ <p class="note" style="margin-top:16px">陸續增加中。綠框代表已經看完整首示範。</p>
+</div></section>
+
 <section id="v-hymn" class="view band" hidden><div class="wrap">
  <div class="hvTop">
-  <div><h2>惟見榮耀裏的基督</h2><p class="lead">補充本 329・看烏克麗麗完整彈一次</p></div>
+  <div><p class="lead" style="margin:0 0 4px"><a href="#kids" style="color:#ffcf33;font-weight:700">← 兒童詩歌目錄</a></p><h2 id="hvTitle">惟見榮耀裏的基督</h2><p class="lead" id="hvSub">補充本 329</p></div>
   <div id="hvModes"><button data-l="0">① 刷和弦（最簡單）</button><button data-l="1">② 一條一條撥</button><button data-l="2">③ 彈出旋律（挑戰）</button></div>
  </div>
+ <p id="hvKey" class="hvKey"></p><div id="hvVerse" class="hvVerse"></div>
  <div class="hvInfo"><div id="hvDia"></div><div><div id="hvChord">C</div><div id="hvNext"></div></div><div id="hvBeat" aria-live="polite">按「播放」開始</div></div>
  <svg id="stage" viewBox="0 40 1200 340" role="img" aria-label="烏克麗麗彈奏示範動畫：左手手指按弦、右手手指撥弦"></svg>
  <p class="rot">小提醒：把手機橫過來看，琴會變大更清楚。</p>
@@ -474,10 +505,28 @@ const SONGS=[
   [['F','一無所是，',4,'6, _1 1. 6,'],['C','一無所見，',4,'5, _1 1. 5,'],['F','惟見',2,'6, 7,'],['D7','榮耀',2,'1 3'],['G7','裏的基督；',4,'_2 _2 _1 _2 2 -']],
   [['C','何等喜樂，',4,'3 _5 5. 3'],['G','何等喜樂，',4,'2 _5 5. 2'],['Am','我們能夠',4,'1 _3 3. 1'],['Em','一無所有，',4,'7, _3 3. 7,']],
   [['F','一無所是，',4,'6, _1 1. 6,'],['C','一無所顧，',4,'5, _1 1. 5,'],['F','惟顧',2,'6, 7,'],['D7','祂在',2,'1 3'],['G','地　　權',4,'2 - - 1'],['C','益。',4,'1 - - -']]]}
+ ,{id:'g114',kid:1,no:114,t:'耶穌愛我我知道',s:'兒童詩歌 114',key:'原調 D。這裡用好按的 C 調和弦；要跟原調一起唱，在第 2 格夾移調夾（Capo）。',m:4,bpm:84,l:[
+  [['C','耶穌愛我，',4,'5 3 3 2'],['','我知道，',4,'3 5 5 -'],['F','因有聖經',4,"6 6 1' 6"],['C','告訴我，',4,'6 5 5 -']],
+  [['C',['所有小孩','釘死，流血'],4,'5 3 3 2'],['',['主牧養，','洗我罪，'],4,'3 5 5 -'],['F',['我雖弱小','復活，來住'],4,'6 6 5 1'],['C',['主剛強。','我心內。'],4,'3 2 1 -']],
+  [['C','是！耶穌',4,'5 - 3 5'],['F','愛我，',4,"6 1' - -"],['C','是！耶穌',4,'5 - 3 1'],['G7','愛我！',4,'3 2 - -']],
+  [['C','是！耶穌',4,'5 - 3 5'],['F','愛我，有',4,"6 1' - 6"],['C','聖經',2,'5 1'],['G7','告訴',2,'3. _2'],['C','我。',4,'1 - - -']]]}
+ ,{id:'g305',kid:1,no:305,t:'大雀鳥小雀鳥',s:'兒童詩歌 305',key:'原調 G。這裡用好按的 C 調和弦，唱起來比原調低一些；要跟原調一起唱，在第 7 格夾 Capo。',m:4,bpm:88,l:[
+  [['C','大雀鳥，',4,'5 3 3 -'],['G7','小雀鳥，',4,'4 2 2 -'],['C','你在樹上',4,'1 2 3 4'],['','多逍遙；',4,'5 5 5 -']],
+  [['C','往上飛，',4,'5 3 3 -'],['G7','往下飛，',4,'4 2 2 -'],['C','主必保守',4,'1 3 5 5'],['','你！',4,'3 - - -']],
+  [['G7','我比雀鳥',4,'2 2 2 2'],['','貴重多，',4,'2 3 4 -'],['C','天父必要',4,'3 3 3 3'],['','看顧我；',4,'3 4 5 -']],
+  [['C','讚美祂，',4,'5 3 3 -'],['G7','讚美祂，',4,'4 2 2 -'],['C','主必',2,'1 3'],['G','看顧',2,'5 5'],['C','我！',4,'1 - - -']]]}
+ ,{id:'g432',kid:1,no:432,t:'今我有快樂',s:'兒童詩歌 432',key:'原調就是 C，不用夾 Capo。譜上的「快樂」也可以改唱「平安」。',m:4,pk:3,bpm:96,l:[
+  [['C','今我有',1.5,'_5 _6 _7'],['C','快樂，快樂，',4,"_1' _0 _7 _0 _6 _0 _5 _0"],['','在我心中，',4,'_3 3 _2 1 -'],['G7','在我心中，',4,"_2' 2' _7 5 -"],['C','在我心中；今我有',4,"_3' 3' _1' _5 _5 _6 _7"]],
+  [['C','快樂，快樂，',4,"_1' _0 _7 _0 _6 _0 _5 _0"],['','在我心中，',4,'_3 3 _2 1 -'],['G7','因為耶穌愛',4,"_2' 2' _7 5 2'"],['C','我！',2.5,"1' - _0"]]]}
+ ,{id:'g1001',kid:1,no:1001,t:'聽哪眾天使報佳音',s:'兒童詩歌 1001',key:'原調 G、三拍子。這裡用好按的 C 調和弦，唱起來比原調低；要跟原調一起唱，在第 7 格夾 Capo。',m:3,pk:2,bpm:100,l:[
+  [['C','聽',1,'5,'],['C','哪！眾天',3,'5. _4 3'],['Am','使報佳',3,'3. _2 1'],['F','音傳喜',3,'1 7, 6,'],['C','訊，應',3,'5, - 5,'],['C','許的救',3,'5,. _6, 5,']],
+  [['G','主，為你',3,'5, 2 7,'],['C','我從天',3,'6, 5, 1'],['C','臨，像',3,'3 - 5'],['C','清晨日',3,'5. _4 3'],['Am','光，來照',3,'3. _2 1']],
+  [['F','亮並引',3,'1 7, 6,'],['C','領，黑',3,'5, - 5,'],['C','暗中死',3,'5,. _6, 5,'],['Am','蔭處的',3,'3 2 1'],['Dm','人見光',3,'2 6, 7,'],['C','明。',2,'1 -']]]}
+
 ];
 const DEG={1:0,2:2,3:4,4:5,5:7,6:9,7:11};
-function parseN(str){return (str||'').split(' ').filter(Boolean).map(t=>{if(t==='-')return {r:1};let d=1;if(t[0]==='_'){d=.5;t=t.slice(1)}if(t.endsWith('.')){d*=1.5;t=t.slice(0,-1)}let o=0;if(t.endsWith(',')){o=-12;t=t.slice(0,-1)}return {m:72+DEG[t[0]]+o,d,n:t[0],lo:o<0,u:d<1||d===.75,dot:d===1.5||d===.75}})}
-function showN(str){return parseN(str).map(x=>x.r?'<span>–</span>':`<span${x.u?' class="u"':''}>${x.n}${x.lo?'̣':''}${x.dot?'·':''}</span>`).join('')}
+function parseN(str){return (str||'').split(' ').filter(Boolean).map(t=>{if(t==='-')return {r:1,d:1};let d=1,u=false,dot=false,o=0;if(t[0]==='_'){d=.5;u=true;t=t.slice(1)}if(t.endsWith('.')){d*=1.5;dot=true;t=t.slice(0,-1)}if(t.endsWith(',')){o=-12;t=t.slice(0,-1)}else if(t.endsWith("'")){o=12;t=t.slice(0,-1)}if(t==='0')return {z:1,d,n:'0',u};return {m:72+DEG[t]+o,d,n:t,lo:o<0,hi:o>0,u,dot}})}
+function showN(str){return parseN(str).map(x=>x.r?'<span>–</span>':`<span${x.u?' class="u"':''}>${x.n}${x.lo?'\u0323':''}${x.hi?'\u0307':''}${x.dot?'·':''}</span>`).join('')}
 const KEY='uke-kids-v1';
 let st={stars:0,heard:{},strings:{},songs:{},strum:0,perfect:0,plucked:0,kid:0,got:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -578,7 +627,7 @@ $('#bpm').oninput=e=>$('#bpmV').textContent=e.target.value;
 
 /* ---------- 歌曲 ---------- */
 let song=SONGS.find(s=>s.id==='h329'),segs=[],pT=null;
-function renderSongs(){$('#songList').innerHTML=SONGS.map(s=>`<button data-id="${s.id}" aria-pressed="${s===song}">${s.t} <small>${st.songs[s.id]?'✓':''}</small></button>`).join('');
+function renderSongs(){$('#songList').innerHTML=SONGS.filter(x=>!x.kid).map(s=>`<button data-id="${s.id}" aria-pressed="${s===song}">${s.t} <small>${st.songs[s.id]?'✓':''}</small></button>`).join('');
  segs=[];let last='C';song.l.forEach((ln,li)=>ln.forEach(sg=>{const c=sg[0]||last;last=c;segs.push({c,show:sg[0],x:sg[1],b:sg[2],nt:sg[3],li})}));
  $('#songHead').innerHTML=`<h3>${song.t}</h3><p>${song.s}・${song.m} 拍子</p>`+(song.key?`<div class="keyNote">${song.key}</div>`:'');
  const used=[...new Set(segs.map(s=>s.c))];$('#songChords').innerHTML=used.map(c=>`<div>${dia(c,song.tips?88:70)}<br>${c}</div>`).join('');
@@ -598,35 +647,44 @@ $('#songPlay').onclick=()=>{if(pT){stopSong();return}stopAll();ctx();$('#songPla
    $$('.sg').forEach(x=>x.classList.toggle('now',+x.dataset.k===k));const el=$(`.sg[data-k="${k}"]`);el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});
    showNow(k);if(CH[segs[k].c]){curFr=CH[segs[k].c].f.slice();curG=CH[segs[k].c].g.slice();cur=segs[k].c;drawNeck();$('#chordName').textContent=cur}}
   const mel=segs[k].nt&&$('#mel').checked;
-  if(b===0&&mel){let o=0;const sec=ms/1000;parseN(segs[k].nt).forEach(x=>{if(!x.r)pluck(x.m,o*sec,1);o+=x.r?1:x.d})}
+  if(b===0&&mel){let o=0;const sec=ms/1000;parseN(segs[k].nt).forEach(x=>{if(x.m)pluck(x.m,o*sec,1);o+=x.d})}
   if(b===0||$('#everyBeat').checked)strum(CH[segs[k].c].f,'D',(b===0?.85:.55)*(mel?.55:1));
   $('#beatDots').textContent='●'.repeat(b+1)+'○'.repeat(Math.max(0,segs[k].b-b-1));b++;pT=setTimeout(step,ms)};
  const finish=()=>{const first=!st.songs[song.id];st.songs[song.id]=(st.songs[song.id]||0)+1;stopSong();star(first?3:1,first?`彈完《${song.t}》！得到 3 顆星！`:`又彈完一次《${song.t}》，得到 1 顆星！`);renderSongs()};
  step()};
 
 /* ---------- 指彈 ---------- */
-const TR={C:'F',G7:'C7',Am:'Dm',Em:'Am',F:'B♭',D7:'G7',G:'C'};
-const BC={F:0,C7:0,Dm:2,Am:0,'B♭':2,G7:2,C:0},BG={F:2,C7:0,Dm:2,Am:2,'B♭':3,G7:0,C:0};
-const POS={60:[1,0],62:[1,2],64:[2,0],65:[2,1],67:[0,0],69:[3,0],72:[3,3]};
-const RH=['拇','拇','食','中'],YS=[100,78,56,34];
+const FMAP={C:'F',G:'C',G7:'C7',Am:'Dm',Em:'Am',F:'B♭',D7:'G7',Dm:'Gm',A7:'D7',E7:'A7',C7:'F7'},GMAP={C:'G',G:'D',G7:'D7',Am:'Em',Em:'Bm',F:'C',D7:'A7',Dm:'Am',A7:'E7',E7:'B7',C7:'G7'};
+const BASS={C:[[1,0],[0,0]],F:[[1,0],[0,2]],G:[[1,2],[0,0]],G7:[[1,2],[0,0]],Am:[[1,0],[0,2]],Dm:[[1,2],[0,2]],Em:[[0,0],[1,4]],C7:[[1,0],[0,0]],A7:[[1,1],[0,0]],D7:[[1,2],[0,2]],E7:[[1,2],[0,1]],'B♭':[[1,2],[0,3]],Gm:[[1,2],[0,0]],D:[[1,2],[0,2]],Bm:[[1,2],[0,4]],B7:[[1,3],[0,2]],F7:[[1,0],[0,2]]};
+const POS={60:[1,0],61:[1,1],62:[1,2],63:[1,3],64:[2,0],65:[2,1],66:[2,2],67:[0,0],68:[0,1],69:[3,0],70:[3,1],71:[3,2],72:[3,3],73:[3,4],74:[3,5]};
+const RHN={p:'拇',i:'食',m:'中',a:'無'},YS=[100,78,56,34];
+function rhAssign(ns){const used=new Set(),out=[];ns.map((n,k)=>k).sort((a,b)=>ns[a].str-ns[b].str).forEach(k=>{const t=ns[k].str,pref=t<=1?['p','i','m']:t===2?['i','m','a']:['m','a'];const f=pref.find(x=>!used.has(x))||pref[pref.length-1];used.add(f);out[k]=f});return out}
 let fl=2,fT=null;
-function buildF(lv=fl){const fl=lv,so=SONGS.find(s=>s.id==='h329'),ev=[],ca=[],lyr=[],lines=[];let p=0;
- so.l.forEach(line=>{lines.push(p/8);line.forEach(sg=>{let o=p;parseN(sg[3]).forEach(x=>{const d=Math.round((x.r?1:x.d)*2);if(x.r){if(ev.length)ev[ev.length-1].d+=d}else ev.push({s:o,d,m:x.m,n:x.n,lo:x.lo});o+=d});
-  for(let k=0;k<sg[2]*2;k++)ca[p+k]=sg[0];const mi=Math.floor(p/8);lyr[mi]=(lyr[mi]||'')+sg[1];p+=sg[2]*2})});
- const total=p,slots=Array.from({length:total},()=>[]);
- if(fl===1){const P=[1,2,3,2];for(let s=0;s<total;s++){const t=P[s%4];slots[s].push({str:t,fr:CH[ca[s]].f[t]})}}
- else{const busy=[0,0,0,0];for(let s=0;s<total;s++){const e=ev.find(x=>x.s===s);let ms=-1;if(e){const [str,fr]=POS[e.m-7];ms=str;slots[s].push({str,fr,mel:1})}
-  if(s%4===0){const c=TR[ca[s]];if(ms!==1&&busy[1]<=s)slots[s].push({str:1,fr:BC[c]});else if(ms!==0&&busy[0]<=s)slots[s].push({str:0,fr:BG[c]})}
-  if(e)busy[ms]=s+e.d}}
- return {total,slots,ca,lyr,lines,ev}}
+const songById=id=>SONGS.find(x=>x.id===id);
+function melShift(so,ev){if('sh' in so)return so.sh;const ms=ev.map(e=>e.m);if(!ms.length)return null;const lo=Math.min(...ms),hi=Math.max(...ms);
+ for(const lim of [72,74])for(const sh of [-12,-24,-7,-19,-5,-17,0])if(lo+sh>=60&&hi+sh<=lim)return sh;return null}
+function mapOf(sh){const k=((sh%12)+12)%12;return k===5?FMAP:k===7?GMAP:{}}
+function buildSong(so,lv,vi=0){const SPM=(so.m||4)*2,ev=[],ca=[],lyr=[],lines=[],tok=[];let p=so.pk?SPM-so.pk:0;const st0=p;
+ so.l.forEach(line=>{lines.push(Math.floor(p/SPM));line.forEach(sg=>{let o=p;parseN(sg[3]).forEach(x=>{const d=Math.round(x.d*2),mi=Math.floor(o/SPM);(tok[mi]=tok[mi]||[]).push(Object.assign({s:o},x));
+   if(x.r){const L=ev[ev.length-1];if(L&&L.s+L.d===o)L.d+=d}else if(x.m)ev.push({s:o,d,m:x.m,n:x.n,lo:x.lo,hi:x.hi});o+=d});
+  const ly=Array.isArray(sg[1])?(sg[1][vi]??sg[1][0]):sg[1],mi=Math.floor(p/SPM);lyr[mi]=(lyr[mi]||'')+ly;
+  const n=Math.round(sg[2]*2);for(let k=0;k<n;k++)ca[p+k]=sg[0]||ca[p-1]||'C';p+=n})});
+ for(let k=0;k<st0;k++)ca[k]=ca[st0];
+ const total=p,slots=Array.from({length:total},()=>[]),sh=melShift(so,ev),mp=sh==null?{}:mapOf(sh),nm=x=>lv===2?(mp[x]||x):x;
+ if(lv===1){const P=SPM===6?[1,2,3,2,3,2]:[1,2,3,2];for(let k=st0;k<total;k++){const t=P[k%P.length];slots[k].push({str:t,fr:CH[ca[k]].f[t]})}}
+ if(lv===2&&sh!=null){const busy=[0,0,0,0];for(let k=st0;k<total;k++){const e=ev.find(x=>x.s===k);let ms=-1;if(e){const q=POS[e.m+sh];if(q){ms=q[0];slots[k].push({str:q[0],fr:q[1],mel:1})}}
+  if(k%SPM===0||(SPM===8&&k%SPM===4)){for(const [str,fr] of (BASS[nm(ca[k])]||[]))if(str!==ms&&busy[str]<=k){slots[k].push({str,fr});break}}
+  if(e&&ms>=0)busy[ms]=k+e.d}}
+ return {total,slots,ca,lyr,lines,ev,tok,SPM,st0,nm,sh,pat:SPM===6?'D-D-D-':'D-DUD-DU'}}
+function buildF(){return buildSong(songById('h329'),2)}
 function measSVG(F,mi,first){const x0=24,W=272;let s=`<svg viewBox="0 0 ${W} 162" role="img" aria-label="第 ${mi+1} 小節">`;
  for(let k=0;k<8;k++)s+=`<rect class="col" id="c${mi*8+k}" x="${x0+k*30}" y="24" width="28" height="90" rx="6"/>`;
  [3,2,1,0].forEach(i=>{s+=`<line x1="${first?20:0}" x2="${W-2}" y1="${YS[i]}" y2="${YS[i]}" stroke="${SCOL[i]}" stroke-width="2"/>`;if(first)s+=`<text x="9" y="${YS[i]+5}" text-anchor="middle" font-size="13" font-weight="800" fill="${SCOL[i]}">${SN[i]}</text>`});
  s+=`<line x1="${W-2}" x2="${W-2}" y1="${YS[3]}" y2="${YS[0]}" stroke="var(--ink)" stroke-width="2.5"/>`;
- let lc='';for(let k=0;k<8;k++){const g=mi*8+k;if(g>=F.total)break;const x=x0+14+k*30,c=fl===1?F.ca[g]:TR[F.ca[g]];
+ let lc='';for(let k=0;k<8;k++){const g=mi*8+k;if(g>=F.total)break;const x=x0+14+k*30,c=F.nm(F.ca[g]);
   if(c!==lc){s+=`<text x="${x-10}" y="17" font-size="16" font-weight="800" fill="var(--pink)" font-family="Baloo 2,sans-serif">${c}</text>`;lc=c}
   const ns=F.slots[g];ns.forEach(n=>{s+=`<circle cx="${x}" cy="${YS[n.str]}" r="10" fill="var(--card)"/><text x="${x}" y="${YS[n.str]+5}" text-anchor="middle" font-size="${n.mel?17:14}" font-weight="${n.mel?800:500}" fill="var(--ink)" opacity="${n.mel||fl===1?1:.7}">${n.fr}</text>`});
-  if(ns.length)s+=`<text x="${x}" y="132" text-anchor="middle" font-size="13" fill="var(--soft)">${ns.map(n=>RH[n.str]).join('')}</text>`}
+  if(ns.length)s+=`<text x="${x}" y="132" text-anchor="middle" font-size="13" fill="var(--soft)">${rhAssign(ns).map(f=>RHN[f]).join('')}</text>`}
  return s+`<text x="${x0}" y="156" font-size="15" fill="var(--ink)">${F.lyr[mi]||''}</text></svg>`}
 function posMap(F){const set={};F.slots.flat().forEach(n=>{if(n.fr)set[n.str+'_'+n.fr]=n});const y0=26,fh=28,H=y0+fh*3+22,xs=[20,40,60,80];
  let s=`<svg viewBox="0 0 100 ${H}" width="150" role="img" aria-label="左手會按到的位置">`;
@@ -653,7 +711,7 @@ $('#fPlay').onclick=()=>{if(fT){fStop();return}stopAll();ctx();const F=buildF(),
   prev&&prev.classList.remove('now');prev=$('#c'+s);if(prev){prev.classList.add('now');if(s%8===0)prev.closest('svg').scrollIntoView({block:'nearest',behavior:'smooth'})}
   const ns=F.slots[s],c=F.ca[s];
   if(fl===1){if(cur!==c){cur=c;curFr=CH[c].f.slice();curG=CH[c].g.slice();drawNeck();$('#chordName').textContent=c}}
-  else{let ch=false;ns.forEach(n=>{if(held[n.str]!==n.fr){held[n.str]=n.fr;ch=true}});const nm=TR[c];if(ch||cur!==nm){cur=nm;curFr=held.slice();curG=held.slice();drawNeck();$('#chordName').textContent=nm}}
+  else{let ch=false;ns.forEach(n=>{if(held[n.str]!==n.fr){held[n.str]=n.fr;ch=true}});const nm=F.nm(c);if(ch||cur!==nm){cur=nm;curFr=held.slice();curG=held.slice();drawNeck();$('#chordName').textContent=nm}}
   const mel=fl===1&&$('#fMel').checked;
   ns.forEach(n=>{pluck(OPEN[n.str]+n.fr,0,n.mel?1:fl===1?(mel?.5:.8):.55,n.str);wig(n.str)});
   if(mel)F.ev.filter(e=>e.s===s).forEach(e=>pluck(e.m,0,.95));
@@ -661,11 +719,10 @@ $('#fPlay').onclick=()=>{if(fT){fStop();return}stopAll();ctx();const F=buildF(),
  step()};
 
 /* ---------- 詩歌示範動畫 ---------- */
-const NS='http://www.w3.org/2000/svg',NX=170,BX=1080,YN=[170,190,210,230],YB=[161,187,213,239],PX=880;
+const NS='http://www.w3.org/2000/svg',NX=170,BX=1080,YN=[170,190,210,230],YB=[161,187,213,239],PX=770;
 const yAt=(i,x)=>YN[i]+(YB[i]-YN[i])*(x-NX)/(BX-NX),fxp=f=>NX+1230*(1-2**(-f/12));
-const RHI=[0,0,2,3],RREST={0:[PX+12,yAt(0,PX)-24],2:[PX-2,yAt(2,PX)+13],3:[PX-2,yAt(3,PX)+20]};
-const TOK=(()=>{const so=SONGS.find(x=>x.id==='h329'),T=[];let p=0;so.l.forEach(l=>l.forEach(sg=>{let o=p;parseN(sg[3]).forEach(x=>{const mi=Math.floor(o/8);(T[mi]=T[mi]||[]).push(Object.assign({s:o},x));o+=Math.round((x.r?1:x.d)*2)});p+=sg[2]*2}));return T})();
-let hv={lv:0,from:-1,s:0,pre:0,T:null,F:null,held:[0,0,0,0],lastC:null,kl:-1,bpm:60};
+const RREST={p:[PX-16,yAt(0,PX)-24],i:[PX+6,yAt(2,PX)+13],m:[PX+6,yAt(3,PX)+20],a:[PX+6,yAt(3,PX)+46]};
+let hv={song:null,vi:0,lv:0,from:-1,s:0,pre:0,T:null,F:null,held:[0,0,0,0],lastC:null,kl:-1,bpm:60};
 function drawStage(){const B='M690 200C690 120 740 82 800 82C850 82 872 100 900 104C935 100 960 48 1022 48C1112 48 1182 110 1182 200C1182 290 1112 352 1022 352C960 352 935 300 900 296C872 300 850 318 800 318C740 318 690 280 690 200Z';
  let s=`<defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3a86b"/><stop offset="1" stop-color="#a45f2c"/></linearGradient><linearGradient id="hn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55331d"/><stop offset="1" stop-color="#2a170c"/></linearGradient><clipPath id="lowH"><rect x="600" y="200" width="700" height="200"/></clipPath></defs>
  <ellipse cx="680" cy="368" rx="520" ry="14" fill="#000" opacity=".4"/>
@@ -682,50 +739,60 @@ function drawStage(){const B='M690 200C690 120 740 82 800 82C850 82 872 100 900 
  s+=`<rect x="163" y="151" width="10" height="98" rx="2" fill="#f3ead8"/>`;
  POST.forEach(([x,y],i)=>s+=`<g id="hs${i}"><line x1="${x}" y1="${y}" x2="${NX}" y2="${YN[i]}" stroke="#e9e3d6" stroke-width="${SW[i]}"/><line x1="${NX}" y1="${YN[i]}" x2="${BX}" y2="${YB[i]}" stroke="#f6f1e7" stroke-width="${SW[i]}"/></g><text x="148" y="${YN[i]+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${SN[i]}</text>`);
  s+=`<ellipse cx="${PX+82}" cy="214" rx="46" ry="68" fill="#ffd3b0" opacity=".2"/>`;
- [[0,'拇'],[2,'食'],[3,'中']].forEach(([id,t])=>s+=`<g class="rh" id="rh${id}"><circle r="15" fill="#ffd3b0" stroke="#8a4b22" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#5a2f12">${t}</text></g>`);
+ [['p','拇'],['i','食'],['m','中'],['a','無']].forEach(([id,t])=>s+=`<g class="rh" id="rh${id}"${id==='a'?' opacity="0"':''}><circle r="15" fill="#ffd3b0" stroke="#8a4b22" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#5a2f12">${t}</text></g>`);
  for(let n=1;n<=4;n++)s+=`<g class="lf idle" id="lf${n}"><rect id="lc${n}" x="-15" y="-15" width="30" height="30" rx="15" fill="#ffd3b0" stroke="${FC[n]}" stroke-width="4"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#5a2f12">${n}</text></g>`;
- s+='<g id="fxl"></g>';$('#stage').innerHTML=s;setLeft({});[0,2,3].forEach(id=>{const [x,y]=RREST[id];$('#rh'+id).style.transform=`translate(${x}px,${y}px)`})}
+ s+='<g id="fxl"></g>';$('#stage').innerHTML=s;setLeft({});['p','i','m','a'].forEach(id=>{const [x,y]=RREST[id];$('#rh'+id).style.transform=`translate(${x}px,${y}px)`})}
 function setLeft(map){for(let n=1;n<=4;n++){const g=$('#lf'+n),c=$('#lc'+n),m=map[n];let x,y,h=30;
  if(m){x=fxp(m.f)-17;const ys=m.strs.map(i=>yAt(i,x)),lo=Math.min(...ys),hi=Math.max(...ys);y=(lo+hi)/2;h=hi-lo+30;g.classList.remove('idle')}
  else{x=fxp(n)-17;y=128;g.classList.add('idle')}
  g.style.transform=`translate(${x}px,${y}px)`;c.setAttribute('y',-h/2);c.setAttribute('height',h)}}
-function rPluck(i){const id=RHI[i],g=$('#rh'+id),[rx,ry]=RREST[id];g.style.transform=`translate(${PX-2}px,${yAt(i,PX)}px)`;clearTimeout(g._t);g._t=setTimeout(()=>g.style.transform=`translate(${rx}px,${ry}px)`,110)}
-function rStrum(dir){const g=$('#rh2'),a=yAt(0,PX)-24,b=yAt(3,PX)+24,[y0,y1]=dir==='D'?[a,b]:[b,a];g.style.transition='none';g.style.transform=`translate(${PX-6}px,${y0}px)`;void g.getBoundingClientRect();
- g.style.transition='transform .1s linear';g.style.transform=`translate(${PX-6}px,${y1}px)`;clearTimeout(g._t);g._t=setTimeout(()=>{g.style.transition='';const [x,y]=RREST[2];g.style.transform=`translate(${x}px,${y}px)`},210)}
+function rPluck(i,id){const g=$('#rh'+id),[rx,ry]=RREST[id];if(id==='a')g.setAttribute('opacity',1);g.style.transform=`translate(${PX+(id==='p'?-8:2)}px,${yAt(i,PX)+(id==='p'?4:-4)}px)`;clearTimeout(g._t);g._t=setTimeout(()=>{g.style.transform=`translate(${rx}px,${ry}px)`;if(id==='a')setTimeout(()=>g.setAttribute('opacity',0),300)},110)}
+function rStrum(dir){const g=$('#rhi'),a=yAt(0,PX)-24,b=yAt(3,PX)+24,[y0,y1]=dir==='D'?[a,b]:[b,a];g.style.transition='none';g.style.transform=`translate(${PX-6}px,${y0}px)`;void g.getBoundingClientRect();
+ g.style.transition='transform .1s linear';g.style.transform=`translate(${PX-6}px,${y1}px)`;clearTimeout(g._t);g._t=setTimeout(()=>{g.style.transition='';const [x,y]=RREST.i;g.style.transform=`translate(${x}px,${y}px)`},210)}
 function vib(i,d=0){setTimeout(()=>{const g=$('#hs'+i);if(!g)return;g.classList.remove('vib');void g.getBoundingClientRect();g.classList.add('vib')},d)}
 function mk(tag,at,parent){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e}
 function ripple(x,y,c){const e=mk('circle',{cx:x,cy:y,r:7,fill:'none',stroke:c,'stroke-width':3,class:'rp'},$('#fxl'));setTimeout(()=>e.remove(),600)}
 function floatD(x,y,n,lo){const g=mk('g',{class:'fd'},$('#fxl'));const t=mk('text',{x,y,'text-anchor':'middle','font-size':32,'font-weight':800,fill:'#ffcf33','font-family':'Baloo 2,sans-serif'},g);t.textContent=n;if(lo)mk('circle',{cx:x,cy:y+9,r:3,fill:'#ffcf33'},g);setTimeout(()=>g.remove(),1200)}
-function hvBuild(){if(hv.lv===0){hv.F=buildF(1);hv.F.pat='D-DUD-DU'}else hv.F=buildF(hv.lv);hv.bpm=[72,66,60][hv.lv];
- $$('#hvModes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===hv.lv));$('#hvMelW').hidden=hv.lv===2;
- hv.s=0;hv.held=[0,0,0,0];hv.lastC=null;hv.kl=-1;setLeft({});renderKara(0);const c0=hv.F.ca[0];$('#hvChord').textContent=hv.lv===2?TR[c0]:c0;$('#hvDia').innerHTML=hv.lv===2?'':dia(c0,84);$('#hvNext').textContent='';$('#hvBar').style.width='0';
- $('#hvBeat').textContent=['先把左手照圖按好，按「播放」。右手食指跟著上下刷。','左手照圖按好不動，右手拇、食、中輪流撥一條弦。','跟著彩色圓圈按，一個音一個音把旋律彈出來。'][hv.lv]}
+const BN=['一','二','三','四'];
+function hvSetSong(so){hv.song=so;hv.vi=0;const vs=so.l.flat().reduce((n,sg)=>Array.isArray(sg[1])?Math.max(n,sg[1].length):n,1);
+ $('#hvTitle').textContent=so.t;$('#hvSub').textContent=(so.kid?'兒童詩歌 '+so.no:'補充本 329')+'・'+(so.m||4)+'/4 拍・看烏克麗麗完整彈一次';
+ 
+ $('#hvVerse').innerHTML=vs>1?Array.from({length:vs},(_,i)=>`<button data-v="${i}" aria-pressed="${i===0}">第 ${i+1} 節</button>`).join(''):'';
+ if(hv.lv===2&&buildSong(so,2).sh==null)hv.lv=0;hvBuild()}
+function hvBuild(){const so=hv.song;hv.F=buildSong(so,hv.lv===0?1:hv.lv,hv.vi);const F=hv.F,b=so.bpm||72;hv.bpm=[b,Math.round(b*.92),Math.round(b*.84)][hv.lv];
+ const ok2=buildSong(so,2).sh!=null;const kn=buildSong(so,2).nm('C');$('#hvKey').textContent=(so.key||'')+(hv.lv===2&&kn!=='C'?` ③ 彈出旋律這一級改用 ${kn} 調，旋律才會都在前幾格，和弦名稱也跟著變。`:'');$('#hvKey').hidden=!$('#hvKey').textContent;$('#hvModes button[data-l="2"]').hidden=!ok2;
+ $$('#hvModes button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.l===hv.lv));$('#hvMelW').hidden=hv.lv===2;
+ hv.s=F.st0;hv.held=[0,0,0,0];hv.lastC=null;hv.kl=-1;setLeft({});renderKara(0);karaoke(-1);const c0=F.ca[F.st0];$('#hvChord').textContent=F.nm(c0);$('#hvDia').innerHTML=hv.lv===2?'':dia(c0,84);$('#hvNext').textContent='';$('#hvBar').style.width='0';
+ $('#hvBeat').textContent=['先把左手照圖按好，按「播放」。右手食指跟著上下刷。','左手照圖按好不動，右手拇、食、中輪流撥一條弦。','跟著彩色圓圈按，一個音一個音把旋律彈出來。'][hv.lv];hvStop()}
 function lineOf(mi){let li=0;hv.F.lines.forEach((a,i)=>{if(mi>=a)li=i});return li}
-function renderKara(li){const F=hv.F,nM=Math.ceil(F.total/8),a=F.lines[li],e=li+1<F.lines.length?F.lines[li+1]:nM,nm=x=>hv.lv===2?TR[x]:x;let h='';
- for(let m=a;m<e;m++){const c0=F.ca[m*8],c1=F.ca[m*8+4];h+=`<button class="km" data-m="${m}"><b>${nm(c0)}${c1!==c0?' → '+nm(c1):''}</b><span class="jp">${(TOK[m]||[]).map(t=>`<i data-s="${t.s}"${t.u?' class="u"':''}>${t.r?'–':t.n+(t.lo?'̣':'')+(t.dot?'·':'')}</i>`).join('')}</span><span class="ly">${F.lyr[m]||''}</span></button>`}
+function measChords(F,m){const out=[];for(let k=m*F.SPM;k<Math.min(F.total,(m+1)*F.SPM);k++){if(k<F.st0)continue;const c=F.nm(F.ca[k]);if(out[out.length-1]!==c)out.push(c)}return out}
+function tokTxt(t){return t.r?'–':t.n+(t.lo?'̣':'')+(t.hi?'̇':'')+(t.dot?'·':'')}
+function renderKara(li){const F=hv.F,nM=Math.ceil(F.total/F.SPM),a=F.lines[li],e=li+1<F.lines.length?F.lines[li+1]:nM;let h='';
+ for(let m=a;m<e;m++)h+=`<button class="km" data-m="${m}"><b>${measChords(F,m).join(' → ')}</b><span class="jp">${(F.tok[m]||[]).map(t=>`<i data-s="${t.s}"${t.u?' class="u"':''}>${tokTxt(t)}</i>`).join('')}</span><span class="ly">${F.lyr[m]||''}</span></button>`;
  $('#kara').innerHTML=h;hv.kl=li;const n2=F.lines[li+1];if(n2==null){$('#karaNext').textContent='最後一行'}else{const e2=li+2<F.lines.length?F.lines[li+2]:nM;let t='';for(let m=n2;m<e2;m++)t+=F.lyr[m]||'';$('#karaNext').textContent='下一行：'+t}}
-function karaoke(s){const mi=Math.floor(s/8),li=lineOf(mi);if(li!==hv.kl)renderKara(li);$$('#kara .km').forEach(b=>b.classList.toggle('now',+b.dataset.m===mi));let best=null;$$('#kara i').forEach(i=>{i.classList.remove('on');if(+i.dataset.s<=s)best=i});best&&best.classList.add('on')}
-function hvStep(){const F=hv.F,ms=60000/(hv.bpm*+$('#hvSpd').value)/2;
- if(hv.pre>0){if(hv.pre%2===0){tick(hv.pre===8);$('#hvBeat').textContent='預備… '+(5-hv.pre/2)}hv.pre--;hv.T=setTimeout(hvStep,ms);return}
+function karaoke(s){const F=hv.F,mi=Math.floor(Math.max(s,F.st0)/F.SPM),li=lineOf(mi);if(li!==hv.kl)renderKara(li);$$('#kara .km').forEach(b=>b.classList.toggle('now',s>=0&&+b.dataset.m===mi));let best=null;$$('#kara i').forEach(i=>{i.classList.remove('on');if(s>=0&&+i.dataset.s<=s)best=i});best&&best.classList.add('on')}
+function hvStep(){const F=hv.F,SPM=F.SPM,ms=60000/(hv.bpm*+$('#hvSpd').value)/2,PRE=SPM;
+ if(hv.pre>0){if(hv.pre%2===0){tick(hv.pre===PRE);$('#hvBeat').textContent='預備… '+BN[(PRE-hv.pre)/2]}hv.pre--;hv.T=setTimeout(hvStep,ms);return}
  if(hv.s>=F.total&&$('#hvStepM').checked&&hv.s!==hv.from){hvStop();hv.from=hv.s;$('#hvPlay').textContent='▶ 完成';$('#hvBeat').textContent='最後一小節換你彈！彈好了按「完成」。';return}
- if(hv.s>=F.total){if($('#hvLoop').checked){hv.s=0;hv.held=[0,0,0,0]}else{hvStop();hv.s=0;hv.held=[0,0,0,0];setLeft({});$('#hvBeat').textContent='彈完了！再看一次？';if(!st.demo){st.demo=1;star(2,'看完整首示範，得到 2 顆星！')}return}}
- if($('#hvStepM').checked&&hv.s%8===0&&hv.s!==hv.from){hvStop();hv.from=hv.s;$('#hvPlay').textContent='▶ 下一小節';$('#hvBeat').textContent='換你彈剛剛那一小節！彈好了按「下一小節」。';return}
- const s=hv.s,c=F.ca[s],mel=hv.lv!==2&&$('#hvMel').checked,nm=x=>hv.lv===2?TR[x]:x;
- $('#hvBeat').textContent=`第 ${Math.floor(s/8)+1} 小節・第 ${Math.floor(s%8/2)+1} 拍　`+['一','二','三','四'][Math.floor(s%8/2)]+'！';
- if($('#hvChord').textContent!==nm(c)||s===0){$('#hvChord').textContent=nm(c);$('#hvDia').innerHTML=hv.lv===2?'':dia(c,84);let j=s+1;while(j<F.total&&F.ca[j]===c)j++;$('#hvNext').textContent=j<F.total?'下一個換：'+nm(F.ca[j]):'快結束了'}
- if(hv.lv===2){F.slots[s].forEach(n=>hv.held[n.str]=n.fr);if(s%8===0){const pl=F.slots[s].map(n=>n.str);for(let i=0;i<4;i++)if(!pl.includes(i))hv.held[i]=0}
-  const map={};hv.held.forEach((f,i)=>{if(f>0)(map[f]=map[f]||{f,strs:[]}).strs.push(i)});setLeft(map)}
+ if(hv.s>=F.total){if($('#hvLoop').checked){hv.s=F.st0;hv.held=[0,0,0,0]}else{hvStop();hv.s=F.st0;hv.held=[0,0,0,0];setLeft({});$('#hvBeat').textContent='彈完了！再看一次？';st.demos=st.demos||{};const k=hv.song.id;if(!st.demos[k]){st.demos[k]=1;star(2,`看完《${hv.song.t}》示範，得到 2 顆星！`)}return}}
+ if($('#hvStepM').checked&&hv.s%SPM===0&&hv.s!==hv.from&&hv.s>F.st0){hvStop();hv.from=hv.s;$('#hvPlay').textContent='▶ 下一小節';$('#hvBeat').textContent='換你彈剛剛那一小節！彈好了按「下一小節」。';return}
+ const s=hv.s,c=F.ca[s],mel=hv.lv!==2&&$('#hvMel').checked,nm=F.nm,bt=Math.floor(s%SPM/2);
+ $('#hvBeat').textContent=`第 ${Math.floor(s/SPM)+1} 小節・第 ${bt+1} 拍　${BN[bt]}！`;
+ if($('#hvChord').textContent!==nm(c)||s===F.st0){$('#hvChord').textContent=nm(c);$('#hvDia').innerHTML=hv.lv===2?'':dia(c,84);let j=s+1;while(j<F.total&&F.ca[j]===c)j++;$('#hvNext').textContent=j<F.total?'下一個換：'+nm(F.ca[j]):'快結束了'}
+ if(hv.lv===2){F.slots[s].forEach(n=>hv.held[n.str]=n.fr);if(s%SPM===0){const pl=F.slots[s].map(n=>n.str);for(let i=0;i<4;i++)if(!pl.includes(i))hv.held[i]=0}
+  const map={};hv.held.forEach((f,i)=>{if(f>0){const g=Math.min(f,4);(map[g]=map[g]||{f,strs:[]}).strs.push(i)}});setLeft(map)}
  else if(hv.lastC!==c){hv.lastC=c;const map={};CH[c].f.forEach((f,i)=>{if(f>0){const g=CH[c].g[i];(map[g]=map[g]||{f,strs:[]}).strs.push(i)}});setLeft(map)}
- if(hv.lv===0){const x=F.pat[s%8];if(x!=='-'){strum(CH[c].f,x,(s%8===0?.85:.6)*(mel?.6:1));rStrum(x);(x==='U'?[3,2,1,0]:[0,1,2,3]).forEach((i,k)=>vib(i,k*24));ripple(PX-6,200,'#ffcf33')}}
- else F.slots[s].forEach(n=>{pluck(OPEN[n.str]+n.fr,0,n.mel?1:hv.lv===1?(mel?.5:.8):.55,n.str);vib(n.str);rPluck(n.str);const x=n.fr?fxp(n.fr)-17:PX;ripple(x,yAt(n.str,x),n.mel||hv.lv===1?'#ffcf33':'#9fd3ff')});
+ if(hv.lv===0){const x=F.pat[s%SPM];if(x&&x!=='-'){strum(CH[c].f,x,(s%SPM===0?.85:.6)*(mel?.6:1));rStrum(x);(x==='U'?[3,2,1,0]:[0,1,2,3]).forEach((i,k)=>vib(i,k*24));ripple(PX-6,200,'#ffcf33')}}
+ else{const fa=rhAssign(F.slots[s]);F.slots[s].forEach((n,q)=>{pluck(OPEN[n.str]+n.fr,0,n.mel?1:hv.lv===1?(mel?.5:.8):.55,n.str);vib(n.str);rPluck(n.str,fa[q]);const x=n.fr?fxp(n.fr)-17:PX;ripple(x,yAt(n.str,x),n.mel||hv.lv===1?'#ffcf33':'#9fd3ff')})}
  const e=F.ev.find(x=>x.s===s);if(e){if(mel)pluck(e.m,0,.95);let x=760,y=140;if(hv.lv===2){const n=F.slots[s].find(n=>n.mel);if(n){x=n.fr?fxp(n.fr)-17:PX;y=yAt(n.str,x)-34}}floatD(x,y,e.n,e.lo)}
  karaoke(s);$('#hvBar').style.width=(100*(s+1)/F.total)+'%';hv.s++;hv.T=setTimeout(hvStep,ms)}
-function hvStop(){clearTimeout(hv.T);hv.T=null;$('#hvPlay').textContent=hv.s>0&&hv.s<(hv.F?hv.F.total:0)?'▶ 繼續':'▶ 播放'}
-$('#hvPlay').onclick=()=>{if(hv.T){hvStop();$('#hvPlay').textContent='▶ 繼續';return}stopAll();ctx();hv.pre=hv.s===0?8:4;hv.from=hv.s;$('#hvPlay').textContent='❚❚ 暫停';hvStep()};
-$('#hvRe').onclick=()=>{stopAll();hv.s=0;hv.held=[0,0,0,0];hv.lastC=null;setLeft({});karaoke(0);$('#hvPlay').click()};
-$('#hvAgain').onclick=()=>{stopAll();hv.s=Math.max(0,Math.floor((hv.s-1)/8)*8);hv.held=[0,0,0,0];hv.lastC=null;karaoke(hv.s);$('#hvPlay').click()};
-$('#hvModes').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();hv.lv=+b.dataset.l;hvBuild();hvStop()};
-$('#kara').onclick=e=>{const b=e.target.closest('.km');if(!b)return;hv.s=+b.dataset.m*8;hv.held=[0,0,0,0];hv.lastC=null;karaoke(hv.s);$('#hvBar').style.width=(100*hv.s/hv.F.total)+'%';if(!hv.T)$('#hvPlay').textContent='▶ 從這裡播放'};
+function hvStop(){clearTimeout(hv.T);hv.T=null;$('#hvPlay').textContent=hv.F&&hv.s>hv.F.st0&&hv.s<hv.F.total?'▶ 繼續':'▶ 播放'}
+$('#hvPlay').onclick=()=>{if(hv.T){hvStop();$('#hvPlay').textContent='▶ 繼續';return}stopAll();ctx();hv.pre=hv.s===hv.F.st0?hv.F.SPM:4;hv.from=hv.s;$('#hvPlay').textContent='❚❚ 暫停';hvStep()};
+$('#hvRe').onclick=()=>{stopAll();hv.s=hv.F.st0;hv.held=[0,0,0,0];hv.lastC=null;setLeft({});karaoke(-1);$('#hvPlay').click()};
+$('#hvAgain').onclick=()=>{stopAll();const S=hv.F.SPM;hv.s=Math.max(hv.F.st0,Math.floor((hv.s-1)/S)*S);hv.held=[0,0,0,0];hv.lastC=null;karaoke(hv.s);$('#hvPlay').click()};
+$('#hvModes').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();hv.lv=+b.dataset.l;hvBuild()};
+$('#hvVerse').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();hv.vi=+b.dataset.v;$$('#hvVerse button').forEach(x=>x.setAttribute('aria-pressed',x===b));hvBuild()};
+$('#kara').onclick=e=>{const b=e.target.closest('.km');if(!b)return;hv.s=Math.max(hv.F.st0,+b.dataset.m*hv.F.SPM);hv.held=[0,0,0,0];hv.lastC=null;karaoke(hv.s);$('#hvBar').style.width=(100*hv.s/hv.F.total)+'%';if(!hv.T)$('#hvPlay').textContent='▶ 從這裡播放'};
 function fitStage(){const w=$('#stage').clientWidth;if(w)$('#stage').setAttribute('viewBox',w<640?'158 112 770 182':'0 40 1200 340')}
 const roStage=new ResizeObserver(fitStage);roStage.observe($('#stage'));
 
@@ -772,13 +839,17 @@ $('#resetYes').onclick=()=>{const kid=st.kid;st={stars:0,heard:{},strings:{},son
 function applyKid(){document.body.classList.toggle('kid',!!st.kid);$('#kidBtn').setAttribute('aria-pressed',!!st.kid)}
 $('#kidBtn').onclick=()=>{st.kid=st.kid?0:1;applyKid();save()};
 function stopAll(){stopTune();stopStrum();stopSong();fStop();if(hv.T)hvStop()}
-const VIEWS=['learn','tune','chords','strum','songs','finger','hymn','games','stickers'];
-function route(){let h=location.hash.slice(1),v=h.startsWith('hymn-')?'hymn':h;if(!VIEWS.includes(v)||v==='hymn'&&h!=='hymn-329'){v=h='learn'}stopAll();
+const VIEWS=['learn','tune','chords','strum','songs','finger','kids','hymn','games','stickers'];
+function hymnOf(h){const id=h.slice(5);return songById(id)||songById('h'+id)}
+function renderKids(){$('#kidGrid').innerHTML=SONGS.filter(x=>x.kid).map(x=>{const chs=[...new Set(x.l.flat().map(g=>g[0]).filter(Boolean))];return `<a class="kc${(st.demos||{})[x.id]?' done':''}" href="#hymn-${x.id}"><span class="no">${x.no}</span><span><b>${x.t}</b><small>${x.m}/4 拍・${x.key.split('。')[0]}</small><span class="ch">${chs.map(c=>`<span>${c}</span>`).join('')}</span></span></a>`}).join('')}
+function route(){let h=location.hash.slice(1),v=h.startsWith('hymn-')?'hymn':h;const so=v==='hymn'?hymnOf(h):null;if(!VIEWS.includes(v)||v==='hymn'&&!so){v=h='learn'}stopAll();
  document.body.classList.toggle('hv',v==='hymn');
- $$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);$$('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));if(v==='hymn')fitStage()}
+ if(v==='hymn'&&hv.song!==so)hvSetSong(so);if(v==='kids')renderKids();
+ const navH=v==='hymn'?(so.kid?'kids':h):h;
+ $$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);$$('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+navH?'page':'false'));if(v==='hymn')fitStage();if(v==='hymn'||v==='kids')scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
-drawNeck();applyKid();renderChords();renderPat();renderSongs();renderF();drawStage();hvBuild();save();booting=false;route();
+drawNeck();applyKid();renderChords();renderPat();renderSongs();renderF();drawStage();hvSetSong(songById('h329'));save();booting=false;route();
 }
 </script>
 </body>
