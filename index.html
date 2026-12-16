@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>烏克麗麗小教室</title>
-<meta name="claude:search" content="給兒童和初學者的烏克麗麗學習 App。可以點擊互動指板聽真實撥弦聲、跟著標準音調音、學 12 個常用和弦、用節拍器練刷法、跟唱兒歌與詩歌（附簡譜、和弦指法圖與旋律播放），用 TAB 譜學簡單指彈，兒童詩歌每首一頁、有烏克麗麗彈奏動畫，並玩和弦與聽音小遊戲收集星星和貼紙。明亮的黃色背景配上木頭色琴頸，按鈕大、手指用顏色標示。">
+<meta name="claude:search" content="給兒童和初學者的烏克麗麗學習 App。可以點擊互動指板聽真實撥弦聲、跟著標準音調音、學常用和弦、用節拍器練刷法、看 TAB 譜練指彈；詩歌每首一頁，可選刷弦或指彈，看烏克麗麗彈奏動畫一小節一小節學，還有小遊戲和貼紙。明亮的黃色背景配上木頭色琴頸，按鈕大、手指用顏色標示。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -76,7 +76,7 @@ nav a[aria-current=page]{background:#2b1a0e;color:#ffcf33}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{background:#ffcf33;color:#2b1a0e}}
 </style>
 <nav aria-label="課程"><div class="scroll">
- <a href="#learn">認識琴</a><a href="#tune">調音</a><a href="#chords">和弦</a><a href="#strum">刷法</a><a href="#songs">唱歌彈琴</a><a href="#finger">指彈</a><a href="#kids">兒童詩歌</a><a href="#hymn-329">詩歌示範</a><a href="#games">小遊戲</a><a href="#stickers">貼紙簿</a>
+ <a href="#learn">認識琴</a><a href="#tune">調音</a><a href="#chords">和弦</a><a href="#strum">刷法</a><a href="#finger">指彈</a><a href="#kids">詩歌</a><a href="#games">小遊戲</a><a href="#stickers">貼紙簿</a>
 </div></nav>
 
 <main>
@@ -288,7 +288,7 @@ body.kid .sg span{font-size:26px}
 #fMap{display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:center}
 #fMap div{text-align:center;font-weight:800}
 .tline{display:flex;flex-wrap:wrap;margin-bottom:10px;background:var(--card);border-radius:18px;padding:8px 4px}
-.tline svg{width:272px;max-width:100%;height:auto}
+.tline svg{width:auto;max-width:100%;height:162px}
 .col{fill:transparent}.col.now{fill:var(--pink);opacity:.28}
 #v-finger .note a{color:var(--pink);font-weight:700}
 </style>
@@ -318,7 +318,8 @@ body.kid .sg span{font-size:26px}
 #v-hymn .lead{color:#e9d3bb;margin:4px 0 0}
 #v-hymn h2{color:#fff1e0}
 .hvTop{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:10px}
-#hvModes{display:flex;gap:8px;flex-wrap:wrap}
+#hvModes{display:flex;gap:8px;flex-wrap:wrap}#hvModes button{font-size:19px;min-width:110px}
+#hvFing{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#hvFing[hidden]{display:none}#hvFing button{background:#3a2617;color:#fff1e0;font-size:15px;min-height:40px}#hvFing button[aria-pressed=true]{background:#ff8fa3;color:#2b1a0e}
 #hvModes button,#v-hymn .row button{background:#3a2617;color:#fff1e0}
 #hvModes button[aria-pressed=true],#v-hymn .row button.pri{background:#ffcf33;color:#2b1a0e}
 .hvInfo{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
@@ -341,6 +342,7 @@ body.kid .sg span{font-size:26px}
 .km .ly{font-size:19px}
 .km.now{background:#ffcf33;color:#2b1a0e}.km.now b{color:#c2185b}
 #karaNext{color:#bfa58c;margin:8px 0 0}
+#hvTabBox{margin-top:16px;--card:#fff5d6;--ink:#2b1a0e;--soft:#6b5544;--pink:#e8336b}#hvTabBox[hidden]{display:none}.tabh{color:#fff1e0;font-size:22px}.tabp{color:#e9d3bb;font-size:15px;margin:4px 0 10px}
 .hvTips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}
 .hvTips div{background:#3a2617;border-radius:16px;padding:12px 16px;font-size:15px}
 .hvTips a{color:#ffcf33;font-weight:700}
@@ -357,7 +359,7 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 <style>
 #v-kids{background:#ffcf33}
 #v-kids h2{font-size:clamp(30px,5vw,44px)}
-#kidGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.kidGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 22px}.kh{font-size:22px;margin-top:14px}
 .kc{display:flex;gap:14px;align-items:flex-start;background:#fff;color:#2b1a0e;border-radius:22px;padding:16px;text-decoration:none;min-height:120px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .kc .no{flex:none;width:62px;height:62px;border-radius:18px;background:#2b1a0e;color:#ffcf33;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
 .kc b{display:block;font-size:20px;line-height:1.25}
@@ -367,7 +369,7 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 #v-kids .note{background:#fff;color:#2b1a0e}
 </style>
 <section id="v-kids" class="view band" hidden><div class="wrap">
- <h2>兒童詩歌</h2>
+ <h2>詩歌</h2>
  <p class="lead" style="color:#5a3a1a">每首都有自己的一頁：看烏克麗麗彈一次、一小節一小節跟著學。和弦都換成小朋友好按的 C、F、G7、Am，譜上會寫要在哪一格夾 Capo 才能跟原調一起唱。</p>
  <div id="kidGrid"></div>
  <p class="note" style="margin-top:16px">陸續增加中。綠框代表已經看完整首示範。</p>
@@ -375,8 +377,8 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 
 <section id="v-hymn" class="view band" hidden><div class="wrap">
  <div class="hvTop">
-  <div><p class="lead" style="margin:0 0 4px"><a href="#kids" style="color:#ffcf33;font-weight:700">← 兒童詩歌目錄</a></p><h2 id="hvTitle">惟見榮耀裏的基督</h2><p class="lead" id="hvSub">補充本 329</p></div>
-  <div id="hvModes"><button data-l="0">① 刷和弦（最簡單）</button><button data-l="1">② 一條一條撥</button><button data-l="2">③ 彈出旋律（挑戰）</button></div>
+  <div><p class="lead" style="margin:0 0 4px"><a href="#kids" style="color:#ffcf33;font-weight:700">← 詩歌目錄</a></p><h2 id="hvTitle">惟見榮耀裏的基督</h2><p class="lead" id="hvSub">補充本 329</p></div>
+  <div><div id="hvModes"><button data-l="0">刷弦</button><button data-l="f">指彈</button></div><div id="hvFing"><button data-l="1">簡單：一條一條撥</button><button data-l="2">挑戰：彈出旋律</button></div></div>
  </div>
  <p id="hvKey" class="hvKey"></p><div id="hvVerse" class="hvVerse"></div>
  <div class="hvInfo"><div id="hvDia"></div><div><div id="hvChord">C</div><div id="hvNext"></div></div><div id="hvBeat" aria-live="polite">按「播放」開始</div></div>
@@ -394,11 +396,12 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
  </div>
  <div id="kara"></div>
  <p id="karaNext"></p>
+ <div id="hvTabBox" hidden><h3 class="tabh">指彈 TAB 譜</h3><p class="tabp">四條彩色線是四條弦（最上面 A、最下面 G），數字是按第幾格，0 是空弦；數字下面的字是右手用哪根手指撥。播放時粉紅色會跟著走。</p><div id="hvTab"></div></div>
  <div class="hvTips">
   <div><b>怎麼學？</b>先按「播放」聽一小節，琴會停下來等你。換你照著彈一次，彈好了再按「下一小節」。聽不清楚就按「再聽這一小節」。</div>
   <div><b>看左手</b>：琴頸上的彩色圓圈是你的左手手指。圈裡的數字就是手指號碼：<b style="color:#ff8fa3">1 食指</b>、<b style="color:#8fc1ff">2 中指</b>、<b style="color:#ffc46b">3 無名指</b>。圓圈變長條，就是一根手指壓好幾條弦。</div>
   <div><b>看右手</b>：音孔旁邊的「拇、食、中」是右手手指，看它跑到哪條弦就撥哪條。被撥到的弦會發光、抖一抖，飄上來的數字是正在唱的音。</div>
-  <div><b>小步驟</b>：先學會 ① 刷和弦，再試 ② 一條一條撥，最後挑戰 ③ 彈出旋律。點下面任何一格歌詞，就從那裡開始。想自己慢慢練：<a href="#songs">刷和弦跟唱</a>、<a href="#finger">指彈譜</a></div>
+  <div><b>小步驟</b>：先學會「刷弦」，再試「指彈」的簡單版（一條一條撥），最後挑戰彈出旋律。點下面任何一格歌詞，就從那裡開始。</div>
  </div>
 </div></section>
 
@@ -449,7 +452,7 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 footer{padding:20px max(4vw,16px) 40px;color:var(--soft);font-size:14px;text-align:center}
 </style>
 <div id="toast" role="status"></div>
-<footer>兒歌為傳統歌曲；英文詩歌為公版；詩歌 329 依使用者提供的歌譜編入。聲音由瀏覽器即時合成，請先按任一按鈕開啟聲音。</footer>
+<footer>兒童詩歌依《兒童詩歌》歌譜改編為烏克麗麗版；補充本 329 依使用者提供的歌譜編入。聲音由瀏覽器即時合成，請先按任一按鈕開啟聲音。</footer>
 
 <script>
 {
@@ -497,8 +500,8 @@ const SONGS=[
  {id:'grace',t:'Amazing Grace',s:'奇異恩典・C、F、G7・三拍子',bpm:90,m:3,l:[
   [['C','Amazing grace,',6],['F','how sweet the',3],['C','sound',3]],[['C','That saved a wretch',6],['G7','like me!',6]],
   [['C','I once was lost,',6],['F','but now am',3],['C','found;',3]],[['C','Was blind, but',3],['G7','now I',3],['C','see.',6]]]},
- {id:'h329',t:'惟見榮耀裏的基督',s:'詩歌 329・7 個和弦',bpm:72,m:4,
-  key:'歌譜原調是 F，譜上的和弦是 C 調指法。照著彈就是 C 調；想和大家用原調 F 一起唱，可以在第 5 格夾移調夾（Capo），按法完全不變。 <a href="#finger">想用手指撥？看指彈版</a>',
+ {id:'h329',no:329,t:'惟見榮耀裏的基督',s:'詩歌 329・7 個和弦',bpm:72,m:4,
+  key:'歌譜原調是 F，譜上的和弦是 C 調指法。照著彈就是 C 調；想和大家用原調 F 一起唱，可以在第 5 格夾移調夾（Capo），按法完全不變。',
   tips:['C → G7：無名指放開，三根手指換成小三角形。','Am → Em：中指留在附近，Em 像下樓梯斜斜一排。','F → D7：F 的食指往右平移壓住第 2 格就接近 D7。','第 3 行最後換成 G（不是 G7），結尾 G → C 回到家。'],
   l:[
   [['C','何等喜樂，',4,'3 _5 5. 3'],['G7','何等喜樂，',4,'2 _5 5. 2'],['Am','我們能夠',4,'1 _3 3. 1'],['Em','一無所有，',4,'7, _3 3. 7,']],
@@ -677,15 +680,15 @@ function buildSong(so,lv,vi=0){const SPM=(so.m||4)*2,ev=[],ca=[],lyr=[],lines=[]
   if(e&&ms>=0)busy[ms]=k+e.d}}
  return {total,slots,ca,lyr,lines,ev,tok,SPM,st0,nm,sh,pat:SPM===6?'D-D-D-':'D-DUD-DU'}}
 function buildF(){return buildSong(songById('h329'),2)}
-function measSVG(F,mi,first){const x0=24,W=272;let s=`<svg viewBox="0 0 ${W} 162" role="img" aria-label="第 ${mi+1} 小節">`;
- for(let k=0;k<8;k++)s+=`<rect class="col" id="c${mi*8+k}" x="${x0+k*30}" y="24" width="28" height="90" rx="6"/>`;
+function measSVG(F,mi,first,pre='c'){const SP=F.SPM||8,x0=24,W=x0+SP*30+8;let s=`<svg viewBox="0 0 ${W} 162" role="img" aria-label="第 ${mi+1} 小節">`;
+ for(let k=0;k<SP;k++)s+=`<rect class="col" id="${pre}${mi*SP+k}" x="${x0+k*30}" y="24" width="28" height="90" rx="6"/>`;
  [3,2,1,0].forEach(i=>{s+=`<line x1="${first?20:0}" x2="${W-2}" y1="${YS[i]}" y2="${YS[i]}" stroke="${SCOL[i]}" stroke-width="2"/>`;if(first)s+=`<text x="9" y="${YS[i]+5}" text-anchor="middle" font-size="13" font-weight="800" fill="${SCOL[i]}">${SN[i]}</text>`});
  s+=`<line x1="${W-2}" x2="${W-2}" y1="${YS[3]}" y2="${YS[0]}" stroke="var(--ink)" stroke-width="2.5"/>`;
- let lc='';for(let k=0;k<8;k++){const g=mi*8+k;if(g>=F.total)break;const x=x0+14+k*30,c=F.nm(F.ca[g]);
+ let lc='';for(let k=0;k<SP;k++){const g=mi*SP+k;if(g<F.st0)continue;if(g>=F.total)break;const x=x0+14+k*30,c=F.nm(F.ca[g]);
   if(c!==lc){s+=`<text x="${x-10}" y="17" font-size="16" font-weight="800" fill="var(--pink)" font-family="Baloo 2,sans-serif">${c}</text>`;lc=c}
   const ns=F.slots[g];ns.forEach(n=>{s+=`<circle cx="${x}" cy="${YS[n.str]}" r="10" fill="var(--card)"/><text x="${x}" y="${YS[n.str]+5}" text-anchor="middle" font-size="${n.mel?17:14}" font-weight="${n.mel?800:500}" fill="var(--ink)" opacity="${n.mel||fl===1?1:.7}">${n.fr}</text>`});
   if(ns.length)s+=`<text x="${x}" y="132" text-anchor="middle" font-size="13" fill="var(--soft)">${rhAssign(ns).map(f=>RHN[f]).join('')}</text>`}
- return s+`<text x="${x0}" y="156" font-size="15" fill="var(--ink)">${F.lyr[mi]||''}</text></svg>`}
+ return s+`<text x="${x0+Math.max(0,(F.st0||0)-mi*SP)*30}" y="156" font-size="15" fill="var(--ink)">${F.lyr[mi]||''}</text></svg>`}
 function posMap(F){const set={};F.slots.flat().forEach(n=>{if(n.fr)set[n.str+'_'+n.fr]=n});const y0=26,fh=28,H=y0+fh*3+22,xs=[20,40,60,80];
  let s=`<svg viewBox="0 0 100 ${H}" width="150" role="img" aria-label="左手會按到的位置">`;
  for(let k=1;k<=3;k++)s+=`<line x1="20" x2="80" y1="${y0+k*fh}" y2="${y0+k*fh}" stroke="var(--soft)" stroke-width="1.5"/><text x="92" y="${y0+(k-.5)*fh+4}" font-size="10" fill="var(--soft)">${k}</text>`;
@@ -760,9 +763,9 @@ function hvSetSong(so){hv.song=so;hv.vi=0;const vs=so.l.flat().reduce((n,sg)=>Ar
  $('#hvVerse').innerHTML=vs>1?Array.from({length:vs},(_,i)=>`<button data-v="${i}" aria-pressed="${i===0}">第 ${i+1} 節</button>`).join(''):'';
  if(hv.lv===2&&buildSong(so,2).sh==null)hv.lv=0;hvBuild()}
 function hvBuild(){const so=hv.song;hv.F=buildSong(so,hv.lv===0?1:hv.lv,hv.vi);const F=hv.F,b=so.bpm||72;hv.bpm=[b,Math.round(b*.92),Math.round(b*.84)][hv.lv];
- const ok2=buildSong(so,2).sh!=null;const kn=buildSong(so,2).nm('C');$('#hvKey').textContent=(so.key||'')+(hv.lv===2&&kn!=='C'?` ③ 彈出旋律這一級改用 ${kn} 調，旋律才會都在前幾格，和弦名稱也跟著變。`:'');$('#hvKey').hidden=!$('#hvKey').textContent;$('#hvModes button[data-l="2"]').hidden=!ok2;
- $$('#hvModes button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.l===hv.lv));$('#hvMelW').hidden=hv.lv===2;
- hv.s=F.st0;hv.held=[0,0,0,0];hv.lastC=null;hv.kl=-1;setLeft({});renderKara(0);karaoke(-1);const c0=F.ca[F.st0];$('#hvChord').textContent=F.nm(c0);$('#hvDia').innerHTML=hv.lv===2?'':dia(c0,84);$('#hvNext').textContent='';$('#hvBar').style.width='0';
+ const ok2=buildSong(so,2).sh!=null;const kn=buildSong(so,2).nm('C');$('#hvKey').textContent=(so.key||'')+(hv.lv===2&&kn!=='C'?` 「彈出旋律」改用 ${kn} 調，旋律才會都在前幾格，和弦名稱也跟著變。`:'');$('#hvKey').hidden=!$('#hvKey').textContent;$('#hvFing button[data-l="2"]').hidden=!ok2;
+ $$('#hvModes button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l==='0'?hv.lv===0:hv.lv>0));$('#hvFing').hidden=hv.lv===0;$$('#hvFing button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.l===hv.lv));$('#hvMelW').hidden=hv.lv===2;
+ hv.s=F.st0;hv.held=[0,0,0,0];hv.lastC=null;hv.kl=-1;setLeft({});$('#hvTabBox').hidden=hv.lv===0;if(hv.lv>0){const nM=Math.ceil(F.total/F.SPM);let h='';F.lines.forEach((a,li)=>{const e=li+1<F.lines.length?F.lines[li+1]:nM;h+='<div class="tline">';for(let m=a;m<e;m++)h+=measSVG(F,m,m===a,'t');h+='</div>'});$('#hvTab').innerHTML=h}else $('#hvTab').innerHTML='';hv.tc=null;renderKara(0);karaoke(-1);const c0=F.ca[F.st0];$('#hvChord').textContent=F.nm(c0);$('#hvDia').innerHTML=hv.lv===2?'':dia(c0,84);$('#hvNext').textContent='';$('#hvBar').style.width='0';
  $('#hvBeat').textContent=['先把左手照圖按好，按「播放」。右手食指跟著上下刷。','左手照圖按好不動，右手拇、食、中輪流撥一條弦。','跟著彩色圓圈按，一個音一個音把旋律彈出來。'][hv.lv];hvStop()}
 function lineOf(mi){let li=0;hv.F.lines.forEach((a,i)=>{if(mi>=a)li=i});return li}
 function measChords(F,m){const out=[];for(let k=m*F.SPM;k<Math.min(F.total,(m+1)*F.SPM);k++){if(k<F.st0)continue;const c=F.nm(F.ca[k]);if(out[out.length-1]!==c)out.push(c)}return out}
@@ -785,12 +788,12 @@ function hvStep(){const F=hv.F,SPM=F.SPM,ms=60000/(hv.bpm*+$('#hvSpd').value)/2,
  if(hv.lv===0){const x=F.pat[s%SPM];if(x&&x!=='-'){strum(CH[c].f,x,(s%SPM===0?.85:.6)*(mel?.6:1));rStrum(x);(x==='U'?[3,2,1,0]:[0,1,2,3]).forEach((i,k)=>vib(i,k*24));ripple(PX-6,200,'#ffcf33')}}
  else{const fa=rhAssign(F.slots[s]);F.slots[s].forEach((n,q)=>{pluck(OPEN[n.str]+n.fr,0,n.mel?1:hv.lv===1?(mel?.5:.8):.55,n.str);vib(n.str);rPluck(n.str,fa[q]);const x=n.fr?fxp(n.fr)-17:PX;ripple(x,yAt(n.str,x),n.mel||hv.lv===1?'#ffcf33':'#9fd3ff')})}
  const e=F.ev.find(x=>x.s===s);if(e){if(mel)pluck(e.m,0,.95);let x=760,y=140;if(hv.lv===2){const n=F.slots[s].find(n=>n.mel);if(n){x=n.fr?fxp(n.fr)-17:PX;y=yAt(n.str,x)-34}}floatD(x,y,e.n,e.lo)}
- karaoke(s);$('#hvBar').style.width=(100*(s+1)/F.total)+'%';hv.s++;hv.T=setTimeout(hvStep,ms)}
+ karaoke(s);if(hv.lv>0){hv.tc&&hv.tc.classList.remove('now');hv.tc=$('#t'+s);hv.tc&&hv.tc.classList.add('now')}$('#hvBar').style.width=(100*(s+1)/F.total)+'%';hv.s++;hv.T=setTimeout(hvStep,ms)}
 function hvStop(){clearTimeout(hv.T);hv.T=null;$('#hvPlay').textContent=hv.F&&hv.s>hv.F.st0&&hv.s<hv.F.total?'▶ 繼續':'▶ 播放'}
 $('#hvPlay').onclick=()=>{if(hv.T){hvStop();$('#hvPlay').textContent='▶ 繼續';return}stopAll();ctx();hv.pre=hv.s===hv.F.st0?hv.F.SPM:4;hv.from=hv.s;$('#hvPlay').textContent='❚❚ 暫停';hvStep()};
 $('#hvRe').onclick=()=>{stopAll();hv.s=hv.F.st0;hv.held=[0,0,0,0];hv.lastC=null;setLeft({});karaoke(-1);$('#hvPlay').click()};
 $('#hvAgain').onclick=()=>{stopAll();const S=hv.F.SPM;hv.s=Math.max(hv.F.st0,Math.floor((hv.s-1)/S)*S);hv.held=[0,0,0,0];hv.lastC=null;karaoke(hv.s);$('#hvPlay').click()};
-$('#hvModes').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();hv.lv=+b.dataset.l;hvBuild()};
+$('#hvModes').onclick=$('#hvFing').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();const l=b.dataset.l;hv.lv=l==='f'?(hv.lv>0?hv.lv:1):+l;hvBuild()};
 $('#hvVerse').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();hv.vi=+b.dataset.v;$$('#hvVerse button').forEach(x=>x.setAttribute('aria-pressed',x===b));hvBuild()};
 $('#kara').onclick=e=>{const b=e.target.closest('.km');if(!b)return;hv.s=Math.max(hv.F.st0,+b.dataset.m*hv.F.SPM);hv.held=[0,0,0,0];hv.lastC=null;karaoke(hv.s);$('#hvBar').style.width=(100*hv.s/hv.F.total)+'%';if(!hv.T)$('#hvPlay').textContent='▶ 從這裡播放'};
 function fitStage(){const w=$('#stage').clientWidth;if(w)$('#stage').setAttribute('viewBox',w<640?'158 112 770 182':'0 40 1200 340')}
@@ -819,9 +822,9 @@ const STK=[
  {id:'l1',n:'第 1 級畢業',d:'C、Am、F、G7 都聽過',g:'1',c:'#1f9d55',t:s=>LV1.every(c=>s.heard[c])},
  {id:'all',n:'和弦收藏家',d:'12 個和弦全部聽過',g:'★',c:'#8e44ad',t:s=>Object.keys(CH).every(c=>s.heard[c])},
  {id:'dr',n:'節奏小鼓手',d:'刷法累積練 1 分鐘',g:'↓↑',c:'#e85d04',t:s=>s.strum>=60},
- {id:'s1',n:'第一首歌',d:'彈完任何一首歌',g:'♬',c:'#ff4d6d',t:s=>Object.keys(s.songs).length>=1},
- {id:'s3',n:'小歌手',d:'彈完 3 首不同的歌',g:'♪♪',c:'#2f80ed',t:s=>Object.keys(s.songs).length>=3},
- {id:'hy',n:'讚美的歌',d:'彈完一首詩歌',g:'♥',c:'#d6336c',t:s=>s.songs.jesus||s.songs.grace||s.songs.h329},
+ {id:'s1',n:'第一首歌',d:'看完一首詩歌示範',g:'♬',c:'#ff4d6d',t:s=>Object.keys(s.demos||{}).length+Object.keys(s.songs).length>=1},
+ {id:'s3',n:'小歌手',d:'看完 3 首詩歌示範',g:'♪♪',c:'#2f80ed',t:s=>Object.keys(s.demos||{}).length>=3||Object.keys(s.songs).length>=3},
+ {id:'hy',n:'讚美的歌',d:'看完補充本 329 示範',g:'♥',c:'#d6336c',t:s=>(s.demos||{}).h329||s.songs.h329},
  {id:'fs',n:'指彈小高手',d:'彈完旋律指彈全曲',g:'pim',c:'#2b6cb0',t:s=>s.finger&&s.finger[2]},
  {id:'pf',n:'滿分小天才',d:'遊戲全部答對',g:'100',c:'#1f9d55',t:s=>s.perfect},
  {id:'t10',n:'十顆星',d:'收集 10 顆星',g:'10',c:'#e0a800',t:s=>s.stars>=10},
@@ -841,8 +844,8 @@ $('#kidBtn').onclick=()=>{st.kid=st.kid?0:1;applyKid();save()};
 function stopAll(){stopTune();stopStrum();stopSong();fStop();if(hv.T)hvStop()}
 const VIEWS=['learn','tune','chords','strum','songs','finger','kids','hymn','games','stickers'];
 function hymnOf(h){const id=h.slice(5);return songById(id)||songById('h'+id)}
-function renderKids(){$('#kidGrid').innerHTML=SONGS.filter(x=>x.kid).map(x=>{const chs=[...new Set(x.l.flat().map(g=>g[0]).filter(Boolean))];return `<a class="kc${(st.demos||{})[x.id]?' done':''}" href="#hymn-${x.id}"><span class="no">${x.no}</span><span><b>${x.t}</b><small>${x.m}/4 拍・${x.key.split('。')[0]}</small><span class="ch">${chs.map(c=>`<span>${c}</span>`).join('')}</span></span></a>`}).join('')}
-function route(){let h=location.hash.slice(1),v=h.startsWith('hymn-')?'hymn':h;const so=v==='hymn'?hymnOf(h):null;if(!VIEWS.includes(v)||v==='hymn'&&!so){v=h='learn'}stopAll();
+function renderKids(){const card=x=>{const chs=[...new Set(x.l.flat().map(g=>g[0]).filter(Boolean))];return `<a class="kc${(st.demos||{})[x.id]?' done':''}" href="#hymn-${x.id}"><span class="no">${x.no}</span><span><b>${x.t}</b><small>${x.m||4}/4 拍・${x.key.split('。')[0]}</small><span class="ch">${chs.map(c=>`<span>${c}</span>`).join('')}</span></span></a>`};const grp=(t,arr)=>`<h3 class="kh">${t}</h3><div class="kidGrid">${arr.map(card).join('')}</div>`;$('#kidGrid').innerHTML=grp('兒童詩歌',SONGS.filter(x=>x.kid))+grp('補充本',SONGS.filter(x=>x.id==='h329'))}
+function route(){let h=location.hash.slice(1);if(h==='songs')h='kids';let v=h.startsWith('hymn-')?'hymn':h;const so=v==='hymn'?hymnOf(h):null;if(!VIEWS.includes(v)||v==='hymn'&&!so){v=h='learn'}stopAll();
  document.body.classList.toggle('hv',v==='hymn');
  if(v==='hymn'&&hv.song!==so)hvSetSong(so);if(v==='kids')renderKids();
  const navH=v==='hymn'?(so.kid?'kids':h):h;
