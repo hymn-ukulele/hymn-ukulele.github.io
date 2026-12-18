@@ -360,6 +360,7 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 <style>
 #v-kids{background:#ffcf33}
 #v-kids h2{font-size:clamp(30px,5vw,44px)}
+.today{background:#2b1a0e;color:#fff1e0;border-radius:26px;padding:16px 18px 4px;margin-top:10px}.today .kh{color:#ffcf33;margin-top:0}.today p{margin:2px 0 0;color:#e9d3bb;font-size:15px}
 .kidGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 22px}.kh{font-size:22px;margin-top:14px}
 .kc{display:flex;gap:14px;align-items:flex-start;background:#fff;color:#2b1a0e;border-radius:22px;padding:16px;text-decoration:none;min-height:120px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .kc .no{flex:none;width:62px;height:62px;border-radius:18px;background:#2b1a0e;color:#ffcf33;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
@@ -371,7 +372,7 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 </style>
 <section id="v-kids" class="view band" hidden><div class="wrap">
  <h2>詩歌</h2>
- <p class="lead" style="color:#5a3a1a">每首都有自己的一頁：看烏克麗麗彈一次、一小節一小節跟著學。和弦都換成小朋友好按的 C、F、G7、Am，譜上會寫要在哪一格夾 Capo 才能跟原調一起唱。</p>
+ <p class="lead" style="color:#5a3a1a">每天三首：大本、補充本、兒童詩歌各一首。每首都有自己的一頁，可以選刷弦或指彈，看烏克麗麗彈一次、一小節一小節跟著學。和弦都換成好按的 C 調家族，譜上會寫原調和要不要夾 Capo。</p>
  <div id="kidGrid"></div>
  <p class="note" style="margin-top:16px">陸續增加中。綠框代表已經看完整首示範。</p>
 </div></section>
@@ -501,7 +502,7 @@ const SONGS=[
  {id:'grace',t:'Amazing Grace',s:'奇異恩典・C、F、G7・三拍子',bpm:90,m:3,l:[
   [['C','Amazing grace,',6],['F','how sweet the',3],['C','sound',3]],[['C','That saved a wretch',6],['G7','like me!',6]],
   [['C','I once was lost,',6],['F','but now am',3],['C','found;',3]],[['C','Was blind, but',3],['G7','now I',3],['C','see.',6]]]},
- {id:'h329',no:329,t:'惟見榮耀裏的基督',s:'詩歌 329・7 個和弦',bpm:72,m:4,
+ {id:'h329',book:'補充本',no:329,t:'惟見榮耀裏的基督',s:'詩歌 329・7 個和弦',bpm:72,m:4,
   key:'歌譜原調是 F，譜上的和弦是 C 調指法。照著彈就是 C 調；想和大家用原調 F 一起唱，可以在第 5 格夾移調夾（Capo），按法完全不變。',
   tips:['C → G7：無名指放開，三根手指換成小三角形。','Am → Em：中指留在附近，Em 像下樓梯斜斜一排。','F → D7：F 的食指往右平移壓住第 2 格就接近 D7。','第 3 行最後換成 G（不是 G7），結尾 G → C 回到家。'],
   l:[
@@ -509,23 +510,36 @@ const SONGS=[
   [['F','一無所是，',4,'6, _1 1. 6,'],['C','一無所見，',4,'5, _1 1. 5,'],['F','惟見',2,'6, 7,'],['D7','榮耀',2,'1 3'],['G7','裏的基督；',4,'_2 _2 _1 _2 2 -']],
   [['C','何等喜樂，',4,'3 _5 5. 3'],['G','何等喜樂，',4,'2 _5 5. 2'],['Am','我們能夠',4,'1 _3 3. 1'],['Em','一無所有，',4,'7, _3 3. 7,']],
   [['F','一無所是，',4,'6, _1 1. 6,'],['C','一無所顧，',4,'5, _1 1. 5,'],['F','惟顧',2,'6, 7,'],['D7','祂在',2,'1 3'],['G','地　　權',4,'2 - - 1'],['C','益。',4,'1 - - -']]]}
- ,{id:'g114',kid:1,no:114,t:'耶穌愛我我知道',s:'兒童詩歌 114',key:'原調 D。這裡用好按的 C 調和弦；要跟原調一起唱，在第 2 格夾移調夾（Capo）。',m:4,bpm:84,l:[
+ ,{id:'g114',kid:1,book:'兒童',no:114,t:'耶穌愛我我知道',s:'兒童詩歌 114',key:'原調 D。這裡用好按的 C 調和弦；要跟原調一起唱，在第 2 格夾移調夾（Capo）。',m:4,bpm:84,l:[
   [['C','耶穌愛我，',4,'5 3 3 2'],['','我知道，',4,'3 5 5 -'],['F','因有聖經',4,"6 6 1' 6"],['C','告訴我，',4,'6 5 5 -']],
   [['C',['所有小孩','釘死，流血'],4,'5 3 3 2'],['',['主牧養，','洗我罪，'],4,'3 5 5 -'],['F',['我雖弱小','復活，來住'],4,'6 6 5 1'],['C',['主剛強。','我心內。'],4,'3 2 1 -']],
   [['C','是！耶穌',4,'5 - 3 5'],['F','愛我，',4,"6 1' - -"],['C','是！耶穌',4,'5 - 3 1'],['G7','愛我！',4,'3 2 - -']],
   [['C','是！耶穌',4,'5 - 3 5'],['F','愛我，有',4,"6 1' - 6"],['C','聖經',2,'5 1'],['G7','告訴',2,'3. _2'],['C','我。',4,'1 - - -']]]}
- ,{id:'g305',kid:1,no:305,t:'大雀鳥小雀鳥',s:'兒童詩歌 305',key:'原調 G。這裡用好按的 C 調和弦，唱起來比原調低一些；要跟原調一起唱，在第 7 格夾 Capo。',m:4,bpm:88,l:[
+ ,{id:'g305',kid:1,book:'兒童',no:305,t:'大雀鳥小雀鳥',s:'兒童詩歌 305',key:'原調 G。這裡用好按的 C 調和弦，唱起來比原調低一些；要跟原調一起唱，在第 7 格夾 Capo。',m:4,bpm:88,l:[
   [['C','大雀鳥，',4,'5 3 3 -'],['G7','小雀鳥，',4,'4 2 2 -'],['C','你在樹上',4,'1 2 3 4'],['','多逍遙；',4,'5 5 5 -']],
   [['C','往上飛，',4,'5 3 3 -'],['G7','往下飛，',4,'4 2 2 -'],['C','主必保守',4,'1 3 5 5'],['','你！',4,'3 - - -']],
   [['G7','我比雀鳥',4,'2 2 2 2'],['','貴重多，',4,'2 3 4 -'],['C','天父必要',4,'3 3 3 3'],['','看顧我；',4,'3 4 5 -']],
   [['C','讚美祂，',4,'5 3 3 -'],['G7','讚美祂，',4,'4 2 2 -'],['C','主必',2,'1 3'],['G','看顧',2,'5 5'],['C','我！',4,'1 - - -']]]}
- ,{id:'g432',kid:1,no:432,t:'今我有快樂',s:'兒童詩歌 432',key:'原調就是 C，不用夾 Capo。譜上的「快樂」也可以改唱「平安」。',m:4,pk:3,bpm:96,l:[
+ ,{id:'g432',kid:1,book:'兒童',no:432,t:'今我有快樂',s:'兒童詩歌 432',key:'原調就是 C，不用夾 Capo。譜上的「快樂」也可以改唱「平安」。',m:4,pk:3,bpm:96,l:[
   [['C','今我有',1.5,'_5 _6 _7'],['C','快樂，快樂，',4,"_1' _0 _7 _0 _6 _0 _5 _0"],['','在我心中，',4,'_3 3 _2 1 -'],['G7','在我心中，',4,"_2' 2' _7 5 -"],['C','在我心中；今我有',4,"_3' 3' _1' _5 _5 _6 _7"]],
   [['C','快樂，快樂，',4,"_1' _0 _7 _0 _6 _0 _5 _0"],['','在我心中，',4,'_3 3 _2 1 -'],['G7','因為耶穌愛',4,"_2' 2' _7 5 2'"],['C','我！',2.5,"1' - _0"]]]}
- ,{id:'g1001',kid:1,no:1001,t:'聽哪眾天使報佳音',s:'兒童詩歌 1001',key:'原調 G、三拍子。這裡用好按的 C 調和弦，唱起來比原調低；要跟原調一起唱，在第 7 格夾 Capo。',m:3,pk:2,bpm:100,l:[
+ ,{id:'g1001',kid:1,book:'兒童',no:1001,t:'聽哪眾天使報佳音',s:'兒童詩歌 1001',key:'原調 G、三拍子。這裡用好按的 C 調和弦，唱起來比原調低；要跟原調一起唱，在第 7 格夾 Capo。',m:3,pk:2,bpm:100,l:[
   [['C','聽',1,'5,'],['C','哪！眾天',3,'5. _4 3'],['Am','使報佳',3,'3. _2 1'],['F','音傳喜',3,'1 7, 6,'],['C','訊，應',3,'5, - 5,'],['C','許的救',3,'5,. _6, 5,']],
   [['G','主，為你',3,'5, 2 7,'],['C','我從天',3,'6, 5, 1'],['C','臨，像',3,'3 - 5'],['C','清晨日',3,'5. _4 3'],['Am','光，來照',3,'3. _2 1']],
   [['F','亮並引',3,'1 7, 6,'],['C','領，黑',3,'5, - 5,'],['C','暗中死',3,'5,. _6, 5,'],['Am','蔭處的',3,'3 2 1'],['Dm','人見光',3,'2 6, 7,'],['C','明。',2,'1 -']]]}
+
+ ,{id:'b001',book:'大本',day:'2026-12-17',no:1,t:'頌讚三一神—祂的計畫',key:'原調降 A（A♭）。這裡用好按的 C 調和弦，唱起來比原調高一點；不夾 Capo 直接唱就可以。',m:4,bpm:84,l:[
+  [['C',['但願榮耀','當我觀賞','但是我神','你話已向','因此藉着','但願榮耀'],4,'5, 5, 5, 3'],['F',['歸於聖父，','廣大創造—','你是深願：','我們啓示，','基督救贖，','歸於聖父，'],4,'2 1 6, 1'],['C',['並聖','神智','能得','你情','既將','並聖'],2,'5, 3'],['D7',['子基','所制','有眾','愛祕','敵全','子基'],2,'2 2'],['G',['督，','訂，','子，','密，','克，','督，'],4,'2 - - 0']],
+  [['E7',['且願榮耀','我靈受感，','今在子裏','爲要我們','在新造裏','且願榮耀'],4,'3 3 3 2'],['Am',['歸於','立獻','對你','領畧','你就','歸於'],2,'1 1'],['F',['聖靈','敬拜，','讚美，','接受，','帶來','聖靈'],2,'1 6,'],['G',['到','並','並','以','敬','到'],2,'5, -'],['G7',['永','肅','賞','愛','拜','永'],2,'6, 7,'],['C',['古。','靜。','識。','你。','者。','古。'],4,'1 - - 0']]]}
+ ,{id:'s0001',book:'補充本',day:'2026-12-17',no:1,t:'開口讚美',key:'原調 G。這裡用好按的 C 調和弦，唱起來比原調低一些；要跟原調一起唱，在第 7 格夾 Capo。',m:4,pk:2,bpm:100,l:[
+  [['C',['當','我','世','弟'],1,'5,'],['C',['我們開口','們閉口就','界從未助','兄們，不要'],4,'5,. _6, 5, 1'],['C',['讚','失','我','靜'],2,'1 -'],['G7',['美，主','敗，換','們向','默！姊'],2,'7, 7,'],['C',['就得著榮','來魔鬼嘲','主獻讚美','妹們，大聲'],4,'1 1 4 3'],['G7',['耀；當','笑；因','祭，從','喊！將'],4,'2 - 0 _3 _4']],
+  [['C',['歡聲響徹','此為何不','未向祂歸','神的得勝'],4,'5. _3 2 1'],['F',['雲霄，天','開火，直','榮耀，從','祝福，傳'],4,'1 - 6, 6,'],['C',['使拍','到把','未向','遍遠'],2,'5, 1'],['G7',['手叫','他趕','祂感','近四'],2,'7, _3 _2'],['C',['好！我','跑？以','激。因','方。現'],4,'1 - 0 5,']],
+  [['C',['們是活神','“讚美為祭”','此我們豈','在是讚美'],4,'5. _5 5 _4 _3'],['G',['見證，該','獻上，大','需要，得','之時，任'],4,'2 - 5, 5,'],['G',['讓世人知','大歡呼釋','允許而讚','何代價不'],4,'2. _2 2 _1 _2'],['C',['道；撒','放，怎','美？喊','顧！因'],4,'3 - 0 _3 _4']],
+  [['C7',['但全軍必','能說這是','出！釋放你','祂救恩而'],4,'5. _3 2 1'],['F',['潰散，聞','丟臉？為','的靈！祂','喜樂，因'],4,'1 - 6, 6,'],['C',['聲四','神應','賜無','祂憐'],2,'5, 1'],['G7',['處竄','該發','限恩','憫歡'],2,'7, _3 _2'],['C',['逃。','狂！','惠。','呼！'],3,'1 - 0']]]}
+ ,{id:'g001',kid:1,book:'兒童',day:'2026-12-17',no:1,t:'神說要有光',key:'原調 D。這裡用好按的 C 調和弦；要跟原調一起唱，在第 2 格夾 Capo。',m:4,bpm:88,l:[
+  [['C','神說，要',4,'3 5 0 6'],['Dm','有光。（就有光）',4,'5 4 - -'],['G7','白晝和黑夜',4,'7, _7, _2 4 7'],['C','分開了',4,'6 5 3 -']],
+  [['C','愛隨著光釋',4,"1 _3 _5 1' 7"],['F','放，',4,'6 - - -'],['D7','光隨著愛照',4,"1' _7 _1' 7 6"],['G','亮，',4,'5 - - -']],
+  [['C','主你是',2,'3 _3 _4'],['A7','那真',2,'6 5'],['Dm','光，',4,'4 - - -'],['C','照耀',2,'3 _3 _4'],['G7','我心',2,'3 2'],['C','房。',4,'1 - - -']]]}
 
 ];
 const DEG={1:0,2:2,3:4,4:5,5:7,6:9,7:11};
@@ -762,7 +776,7 @@ function ripple(x,y,c){const e=mk('circle',{cx:x,cy:y,r:7,fill:'none',stroke:c,'
 function floatD(x,y,n,lo){const g=mk('g',{class:'fd'},$('#fxl'));const t=mk('text',{x,y,'text-anchor':'middle','font-size':32,'font-weight':800,fill:'#ffcf33','font-family':'Baloo 2,sans-serif'},g);t.textContent=n;if(lo)mk('circle',{cx:x,cy:y+9,r:3,fill:'#ffcf33'},g);setTimeout(()=>g.remove(),1200)}
 const BN=['一','二','三','四'];
 function hvSetSong(so){hv.song=so;hv.vi=0;const vs=so.l.flat().reduce((n,sg)=>Array.isArray(sg[1])?Math.max(n,sg[1].length):n,1);
- $('#hvTitle').textContent=so.t;$('#hvSub').textContent=(so.kid?'兒童詩歌 '+so.no:'補充本 329')+'・'+(so.m||4)+'/4 拍・看烏克麗麗完整彈一次';
+ $('#hvTitle').textContent=so.t;$('#hvSub').textContent=bookLabel(so)+'・'+(so.m||4)+'/4 拍・看烏克麗麗完整彈一次';
  
  $('#hvVerse').innerHTML=vs>1?Array.from({length:vs},(_,i)=>`<button data-v="${i}" aria-pressed="${i===0}">第 ${i+1} 節</button>`).join(''):'';
  if(hv.lv===2&&buildSong(so,2).sh==null)hv.lv=0;hvBuild()}
@@ -849,11 +863,19 @@ $('#kidBtn').onclick=()=>{st.kid=st.kid?0:1;applyKid();save()};
 function stopAll(){stopTune();stopStrum();stopSong();fStop();if(hv.T)hvStop()}
 const VIEWS=['learn','tune','chords','strum','songs','finger','kids','hymn','games','stickers'];
 function hymnOf(h){const id=h.slice(5);return songById(id)||songById('h'+id)}
-function renderKids(){const card=x=>{const chs=[...new Set(x.l.flat().map(g=>g[0]).filter(Boolean))];return `<a class="kc${(st.demos||{})[x.id]?' done':''}" href="#hymn-${x.id}"><span class="no">${x.no}</span><span><b>${x.t}</b><small>${x.m||4}/4 拍・${x.key.split('。')[0]}</small><span class="ch">${chs.map(c=>`<span>${c}</span>`).join('')}</span></span></a>`};const grp=(t,arr)=>`<h3 class="kh">${t}</h3><div class="kidGrid">${arr.map(card).join('')}</div>`;$('#kidGrid').innerHTML=grp('兒童詩歌',SONGS.filter(x=>x.kid))+grp('補充本',SONGS.filter(x=>x.id==='h329'))}
+function bookLabel(x){return (x.book==='兒童'?'兒童詩歌':x.book)+' '+x.no}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderKids(){const card=x=>{const chs=[...new Set(x.l.flat().map(g=>g[0]).filter(Boolean))];return `<a class="kc${(st.demos||{})[x.id]?' done':''}" href="#hymn-${x.id}"><span class="no">${x.no}</span><span><b>${x.t}</b><small>${x.book==='兒童'?'兒童詩歌':x.book}・${x.m||4}/4 拍・${x.key.split('。')[0]}</small><span class="ch">${chs.map(c=>`<span>${c}</span>`).join('')}</span></span></a>`};
+ const days=[...new Set(SONGS.map(x=>x.day).filter(Boolean))].sort(),td=todayStr(),day=days.filter(d=>d<=td).pop()||days[0];
+ const pick=SONGS.filter(x=>x.day===day).sort((a,b)=>['大本','補充本','兒童'].indexOf(a.book)-['大本','補充本','兒童'].indexOf(b.book));
+ const [y,mo,dd]=(day||'').split('-').map(Number);
+ const grp=(t,arr)=>arr.length?`<h3 class="kh">${t}</h3><div class="kidGrid">${arr.map(card).join('')}</div>`:'';
+ $('#kidGrid').innerHTML=(pick.length?`<div class="today"><h3 class="kh">今日三首・${mo} 月 ${dd} 日</h3><p>大本、補充本、兒童詩歌各一首。</p><div class="kidGrid">${pick.map(card).join('')}</div></div>`:'')
+  +grp('大本',SONGS.filter(x=>x.book==='大本').sort((a,b)=>a.no-b.no))+grp('補充本',SONGS.filter(x=>x.book==='補充本').sort((a,b)=>a.no-b.no))+grp('兒童詩歌',SONGS.filter(x=>x.book==='兒童').sort((a,b)=>a.no-b.no))}
 function route(){let h=location.hash.slice(1);if(h==='songs')h='kids';let v=h.startsWith('hymn-')?'hymn':h;const so=v==='hymn'?hymnOf(h):null;if(!VIEWS.includes(v)||v==='hymn'&&!so){v=h='learn'}stopAll();
  document.body.classList.toggle('hv',v==='hymn');
  if(v==='hymn'&&hv.song!==so)hvSetSong(so);if(v==='kids')renderKids();
- const navH=v==='hymn'?(so.kid?'kids':h):h;
+ const navH=v==='hymn'?'kids':h;
  $$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);$$('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+navH?'page':'false'));if(v==='hymn')fitStage();if(v==='hymn'||v==='kids')scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
