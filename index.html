@@ -362,6 +362,18 @@ body.hv #neck,body.hv #ctl,body.hv #info{display:none}
 #v-kids h2{font-size:clamp(30px,5vw,44px)}
 .today{background:#2b1a0e;color:#fff1e0;border-radius:26px;padding:16px 18px 4px;margin-top:10px}.today .kh{color:#ffcf33;margin-top:0}.today p{margin:2px 0 0;color:#e9d3bb;font-size:15px}
 .kidGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 22px}.kh{font-size:22px;margin-top:14px}
+.ksearch{display:flex;align-items:center;gap:8px;margin:14px 0 4px;background:#fff;border:3px solid #2b1a0e;border-radius:999px;padding:6px 8px 6px 16px}
+.ksearch input{flex:1;border:0;outline:0;font:inherit;font-size:18px;background:transparent;min-width:0}
+.ksearch button{border:0;background:#eee;border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer}
+.kbooks{display:flex;flex-direction:column;gap:10px;margin:14px 0 22px}
+.kbook{border:3px solid #2b1a0e;border-radius:22px;background:#fff8ec;overflow:hidden}
+.kbook>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;font-size:21px;font-weight:800}
+.kbook>button:focus-visible{outline:3px solid #ff8a00;outline-offset:-6px}
+.kbook>button small{font-weight:600;font-size:15px;color:#7a5a3a}
+.kbook>button i{margin-left:auto;font-style:normal;transition:transform .2s}
+.kbook.open>button i{transform:rotate(90deg)}
+.kbook .kidGrid{margin:0;padding:0 14px 16px}
+.knone{padding:14px 4px;color:#7a5a3a}
 .kc{display:flex;gap:14px;align-items:flex-start;background:#fff;color:#2b1a0e;border-radius:22px;padding:16px;text-decoration:none;min-height:120px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .kc .no{flex:none;width:62px;height:62px;border-radius:18px;background:#2b1a0e;color:#ffcf33;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
 .kc b{display:block;font-size:20px;line-height:1.25}
@@ -1027,9 +1039,20 @@ function renderKids(){const card=x=>{const chs=[...new Set(x.l.flat().map(g=>g[0
  const days=[...new Set(SONGS.map(x=>x.day).filter(Boolean))].sort(),td=todayStr(),day=days.filter(d=>d<=td).pop()||days[0];
  const pick=SONGS.filter(x=>x.day===day).sort((a,b)=>['大本','補充本','兒童'].indexOf(a.book)-['大本','補充本','兒童'].indexOf(b.book));
  const [y,mo,dd]=(day||'').split('-').map(Number);
- const grp=(t,arr)=>arr.length?`<h3 class="kh">${t}</h3><div class="kidGrid">${arr.map(card).join('')}</div>`:'';
- $('#kidGrid').innerHTML=(pick.length?`<div class="today"><h3 class="kh">今日三首・${mo} 月 ${dd} 日</h3><p>大本、補充本、兒童詩歌各一首。</p><div class="kidGrid">${pick.map(card).join('')}</div></div>`:'')
-  +grp('大本',SONGS.filter(x=>x.book==='大本').sort((a,b)=>a.no-b.no))+grp('補充本',SONGS.filter(x=>x.book==='補充本').sort((a,b)=>a.no-b.no))+grp('兒童詩歌',SONGS.filter(x=>x.book==='兒童').sort((a,b)=>a.no-b.no))}
+ const BK=[['大本','大本'],['補充本','補充本'],['兒童','兒童詩歌']];
+ const q=(kq||'').trim();
+ let body='';
+ if(q){const n=q.replace(/\s+/g,'').toLowerCase(),num=(n.match(/\d+/)||[''])[0];
+  const res=SONGS.filter(x=>{const lab=(x.book==='兒童'?'兒童詩歌':x.book)+x.no;const ly=x.l.flat().map(g=>Array.isArray(g[1])?g[1].join(''):g[1]||'').join('');const txt=(lab+x.t+ly).replace(/[\s，；。！？—、：「」（）]/g,'').toLowerCase();return txt.includes(n.replace(/[，；。！？—、：「」（）]/g,''))||(num&&String(x.no)===String(+num)&&(n===num||lab.includes(n.replace(num,''))))}).sort((a,b)=>BK.findIndex(k=>k[0]===a.book)-BK.findIndex(k=>k[0]===b.book)||a.no-b.no);
+  body=`<h3 class="kh">搜尋結果（${res.length} 首）</h3>`+(res.length?`<div class="kidGrid">${res.map(card).join('')}</div>`:'<p class="knone">找不到，換個字試試看（可以打歌名、歌號或一句歌詞）。</p>')}
+ else body='<div class="kbooks">'+BK.map(([b,t])=>{const arr=SONGS.filter(x=>x.book===b).sort((a,c)=>a.no-c.no);if(!arr.length)return'';const o=kOpen[b];return `<div class="kbook${o?' open':''}"><button type="button" data-kb="${b}" aria-expanded="${!!o}">${t} <small>${arr.length} 首</small><i>▶</i></button>${o?`<div class="kidGrid">${arr.map(card).join('')}</div>`:''}</div>`}).join('')+'</div>';
+ if(!$('#kq')){$('#kidGrid').innerHTML=`<label class="ksearch"><span aria-hidden="true">🔍</span><input id="kq" type="search" placeholder="搜尋歌名、歌號或歌詞" aria-label="搜尋詩歌" autocomplete="off"><button type="button" id="kqx" aria-label="清除" hidden>✕</button></label><div id="kBody"></div>`;
+  const inp=$('#kq'),go=()=>{kq=inp.value;renderKids()};inp.addEventListener('input',e=>{if(!e.isComposing)go()});inp.addEventListener('compositionend',go);
+  $('#kqx').onclick=()=>{inp.value='';kq='';renderKids();inp.focus()}}
+ $('#kqx').hidden=!q;
+ $('#kBody').innerHTML=(!q&&pick.length?`<div class="today"><h3 class="kh">今日三首・${mo} 月 ${dd} 日</h3><p>大本、補充本、兒童詩歌各一首。</p><div class="kidGrid">${pick.map(card).join('')}</div></div>`:'')+body;
+ $$('#kBody [data-kb]').forEach(btn=>btn.onclick=()=>{const b=btn.dataset.kb;kOpen[b]=!kOpen[b];renderKids()})}
+let kq='',kOpen={};
 function route(){let h=location.hash.slice(1);if(h==='songs')h='kids';let v=h.startsWith('hymn-')?'hymn':h;const so=v==='hymn'?hymnOf(h):null;if(!VIEWS.includes(v)||v==='hymn'&&!so){v=h='learn'}stopAll();
  document.body.classList.toggle('hv',v==='hymn');
  if(v==='hymn'&&hv.song!==so)hvSetSong(so);if(v==='kids')renderKids();
